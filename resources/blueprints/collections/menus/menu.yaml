@@ -14,6 +14,9 @@ tabs:
           -
             import: intro
           -
+            handle: served
+            field: { type: text, display: 'When it is served', instructions: 'One plain line under the menu heading, e.g. "Served Sundays, 12–4pm".', validate: ['max:80'] }
+          -
             import: picture
           -
             handle: menu_content

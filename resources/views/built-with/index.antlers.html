@@ -1,13 +1,13 @@
-{{ section:header }}{{ partial:partials/docs-masthead :back_url="homepage" back_label="Pub site" }}{{ /section:header }}
+{{ section:header }}{{ partial:partials/docs-masthead }}{{ /section:header }}
 <div class="docs">
-    {{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" }}
+    {{ partial:partials/intro :heading="title" :standfirst="standfirst" }}
     <section class="docs__body">
         <div class="docs__notes prose">{{ content }}</div>
 
         <h2 class="docs__label">BUILD NOTES</h2>
         <ol class="docs__topics">
-            {{ collection:docs sort="eyebrow:asc" limit="50" }}
-                <li><span>0{{ count }}</span><div><h3><a href="{{ url | sanitize }}">{{ title | sanitize }}</a></h3><p>{{ standfirst | sanitize }}</p></div><a href="{{ url | sanitize }}" aria-label="Read {{ title | sanitize }}">↗</a></li>
+            {{ collection:docs sort="position:asc" limit="50" }}
+                <li><span>0{{ count }}</span><div><h3><a href="{{ url | sanitize }}">{{ title | sanitize }}</a></h3><p>{{ standfirst | sanitize }}</p></div></li>
             {{ /collection:docs }}
         </ol>
 

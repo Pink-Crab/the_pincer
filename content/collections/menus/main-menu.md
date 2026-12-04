@@ -3,7 +3,7 @@ id: 311c2354-9ce0-4966-bea2-3a18e84a5cda
 title: Main menu
 blueprint: menu
 summary: Seasonal plates and pub favourites · Wed–Sat
-eyebrow: Menus / Served Wednesday to Saturday
+served: 'Served Wednesday to Saturday'
 standfirst: Seasonal plates and pub favourites from a kitchen that cooks with the seasons.
 image:
 - sunday-roast-plate.jpg

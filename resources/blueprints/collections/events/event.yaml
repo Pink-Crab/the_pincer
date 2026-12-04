@@ -15,9 +15,6 @@ tabs:
             handle: summary
             field: { type: text, display: 'List summary', validate: [required, 'max:140'] }
           -
-            handle: eyebrow
-            field: { type: text, display: 'Eyebrow', instructions: 'e.g. "PUB DIARY / QUIZ NIGHT".' }
-          -
             handle: starts_at
             field:
               type: date

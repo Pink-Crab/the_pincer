@@ -1,4 +1,4 @@
-{{ partial:partials/intro :eyebrow="eyebrow" :heading="title" back_url="{mount_url:events}" back_label="Back to what’s on" }}
+{{ partial:partials/intro :heading="title" }}
 <p class="intro__when">
     {{ events:next :entry="id" }}{{ partial:partials/when }}{{ if no_results }}{{ starts_at | format('D j M Y') }} · {{ starts_at | pub_time }}{{ /if }}{{ /events:next }}{{ if room }} · {{ room:title | sanitize }}{{ /if }}{{ if recurrence_note }} · {{ recurrence_note | sanitize }}{{ /if }}
 </p>
@@ -8,4 +8,4 @@
     {{ practical_details }}
     {{ if price_note }}<p>{{ price_note | sanitize }}</p>{{ /if }}
 </section>
-{{ partial:partials/cta eyebrow="" :heading="cta_heading" :text="cta_text" qs="?event={slug}" }}
+{{ partial:partials/cta :heading="cta_heading" :text="cta_text" qs="?event={slug}" }}

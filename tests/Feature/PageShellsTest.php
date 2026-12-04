@@ -58,11 +58,10 @@ class PageShellsTest extends TestCase
         }
     }
 
-    public function test_the_enquiry_band_does_not_borrow_the_page_eyebrow(): void
+    public function test_the_enquiry_band_starts_with_its_own_heading(): void
     {
         $html = $this->get('/spaces')->assertOk()->getContent();
-        $this->assertSame(1, preg_match('#<section class="cta">(.*?)</section>#s', $html, $band));
-        $this->assertStringNotContainsString('class="eyebrow"', $band[1]);
+        $this->assertSame(1, preg_match('#<section class="cta">\s*<div class="cta__copy">\s*<h2>Planning a get-together\?</h2>#', $html));
     }
 
     public function test_the_footer_has_no_unverified_phone_number(): void
@@ -72,7 +71,7 @@ class PageShellsTest extends TestCase
 
     public function test_the_current_section_is_marked_in_the_navigation(): void
     {
-        $this->get('/menus/sunday-lunch')->assertSee('href="/menus" aria-current="page"', false);
+        $this->get('/menus/sunday-lunch')->assertSee('href="/menus" aria-current="true"', false);
     }
 
     public function test_the_whats_on_list_is_in_date_order_and_future_only(): void
@@ -108,9 +107,9 @@ class PageShellsTest extends TestCase
 
     public function test_own_page_links_come_from_the_parent_page_and_the_home_page(): void
     {
-        $this->get('/whats-on/thursday-quiz')->assertSee('<a class="text-link" href="/whats-on">', false);
-        $this->get('/menus/drinks')->assertSee('<a class="text-link" href="/menus">', false);
-        $this->get('/spaces/the-snug')->assertSee('<a class="text-link" href="/spaces">', false);
+        $this->get('/whats-on/thursday-quiz')->assertSee('<li><a href="/whats-on">', false);
+        $this->get('/menus/drinks')->assertSee('<li><a href="/menus">', false);
+        $this->get('/spaces/the-snug')->assertSee('<li><a href="/spaces">', false);
         $this->get('/no-such-page')->assertSee('<a class="text-link" href="/">', false);
         $this->get('/about')->assertSee('<a class="wordmark" href="/">', false);
 

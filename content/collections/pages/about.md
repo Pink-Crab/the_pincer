@@ -2,7 +2,6 @@
 id: 55912bea-7b1d-40e7-b737-ce6d5e1737e7
 title: About
 blueprint: page
-eyebrow: The Pink Pincer / Our story
 standfirst: A fictional Nottinghamshire pub, imagined with all the things we like about real ones.
 strip_image:
 - public-bar-evening.jpg

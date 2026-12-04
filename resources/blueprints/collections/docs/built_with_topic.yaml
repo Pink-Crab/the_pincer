@@ -9,8 +9,8 @@ tabs:
             handle: title
             field: { type: text, required: true, display: Title, validate: [required] }
           -
-            handle: eyebrow
-            field: { type: text, display: Eyebrow }
+            handle: position
+            field: { type: integer, display: 'Position', instructions: 'Where this note sits in the build-notes list (1 is first).', validate: [required, 'integer', 'min:1'] }
           -
             handle: standfirst
             field: { type: textarea, display: Standfirst }
