@@ -1,0 +1,5 @@
+title: Events
+route: '/whats-on/{slug}'
+template: '@blueprint'
+sort_field: starts_at
+sort_dir: asc

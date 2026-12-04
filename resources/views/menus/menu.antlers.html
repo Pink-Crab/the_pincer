@@ -1,0 +1,10 @@
+{{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" back_url="/menus" back_label="All menus" }}
+<section class="menu-reading">
+    <div class="menu-reading__photo">{{ partial:partials/picture :image="image" preset="menu" }}</div>
+    <div class="menu-reading__body">
+        {{ menu_content }}
+            {{ if type == 'text' }}{{ text }}{{ else }}{{ partial src="sets/{type}" }}{{ /if }}
+        {{ /menu_content }}
+        {{ if footnote }}<p class="menu-reading__footnote">{{ footnote | sanitize }}</p>{{ /if }}
+    </div>
+</section>

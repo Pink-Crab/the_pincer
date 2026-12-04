@@ -1,0 +1,46 @@
+title: Change
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            handle: month
+            field: { type: date, display: Month, mode: single, required: true, validate: [required] }
+          -
+            handle: stage
+            field: { type: text, display: Stage, instructions: 'e.g. "DESIGN STAGE".', validate: [required] }
+          -
+            handle: body
+            field:
+              type: bard
+              display: Body
+              buttons: [bold, italic, unorderedlist, anchor]
+              remove_empty_nodes: trim
+              sets: false
+          -
+            handle: related
+            field: { type: link, display: 'Related link' }
+          -
+            handle: related_label
+            field: { type: text, display: 'Related link label' }
+          -
+            handle: source
+            field:
+              type: select
+              display: Source
+              default: manual
+              options: { manual: 'Written by hand', calendar-sync: 'Calendar sync (not connected yet)' }
+              instructions: 'Only real, verified changes belong here.'
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }

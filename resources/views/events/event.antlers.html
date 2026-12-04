@@ -1,0 +1,9 @@
+{{ partial:partials/intro :eyebrow="eyebrow" :heading="title" back_url="/whats-on" back_label="Back to what’s on" }}
+<p class="intro__when">{{ starts_at | format('l j F Y') }} · {{ starts_at | pub_time }}{{ if room }} · {{ room:title | sanitize }}{{ /if }}{{ if recurrence_note }} · {{ recurrence_note | sanitize }}{{ /if }}</p>
+<div class="strip">{{ partial:partials/picture :image="image" preset="strip" }}</div>
+<section class="prose">
+    {{ if practical_heading }}<h2>{{ practical_heading | sanitize }}</h2>{{ /if }}
+    {{ practical_details }}
+    {{ if price_note }}<p>{{ price_note | sanitize }}</p>{{ /if }}
+</section>
+{{ partial:partials/cta :heading="cta_heading" :text="cta_text" :qs="'?event=' ~ slug" }}

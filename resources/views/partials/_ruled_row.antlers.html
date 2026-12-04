@@ -1,0 +1,8 @@
+{{# Hairline-ruled list row. Params: title, summary, url, label (accessible link name) #}}
+<li class="ruled-row">
+    <div class="ruled-row__text">
+        <h3><a href="{{ url }}">{{ title | sanitize }}</a></h3>
+        <p>{{ summary | sanitize }}</p>
+    </div>
+    <span class="ruled-row__go" aria-hidden="true"><span class="ruled-row__label">Read menu </span>↗</span>
+</li>

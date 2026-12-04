@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site:short_locale }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{ partial:partials/seo }}
+        {{ vite src="resources/js/site.js|resources/css/site.css" }}
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        {{ partial:partials/nav }}
+        <main id="main">
+            {{ template_content }}
+        </main>
+        {{ partial:partials/footer }}
+    </body>
+</html>

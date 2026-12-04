@@ -1,0 +1,6 @@
+<section class="notes-strip" aria-label="Pub notes">
+    <ul class="notes-strip__long">
+        {{ pub_details:notes_strip }}<li><span aria-hidden="true">✦</span> {{ text | sanitize }}</li>{{ /pub_details:notes_strip }}
+    </ul>
+    <p class="notes-strip__short"><span aria-hidden="true">✦</span> {{ pub_details:notes_strip_short | sanitize }}</p>
+</section>

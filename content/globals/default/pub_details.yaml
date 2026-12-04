@@ -1,0 +1,16 @@
+pub_name: 'The Pink Pincer'
+region_line: 'Nottinghamshire, England'
+hours: 'Wed–Sat 12–11pm · Sun 12–8pm'
+notes_strip:
+  -
+    text: 'Seasonal food'
+  -
+    text: 'Local ales'
+  -
+    text: 'Sunday roasts'
+  -
+    text: 'Dogs in the bar'
+notes_strip_short: 'Notts · Good food · Proper pints'
+enquire_link: entry::71f2f753-5ca1-4cac-82ef-494ac6c54622
+fiction_line: 'Fictional demo by PinkCrab · Not a real venue'
+fiction_notice: 'The Pink Pincer is a fictional pub. The venue, its people, menus, events and rooms are all made up for a PinkCrab demo, and nothing here can be booked.'

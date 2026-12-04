@@ -1,0 +1,16 @@
+<header class="site-nav" data-nav>
+    <div class="site-nav__bar">
+        <a class="wordmark" href="/"><span aria-hidden="true">✦</span> {{ pub_details:pub_name | sanitize }}</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle hidden>
+            <span data-nav-toggle-label>Menu ☰</span>
+        </button>
+    </div>
+    <nav class="site-nav__links" id="primary-nav" aria-label="Main" data-nav-links>
+        <ul>
+            {{ nav:main max_depth="1" select="title|url|is_current|is_parent" }}
+                <li><a href="{{ url }}"{{ if is_current || is_parent }} aria-current="page"{{ /if }}>{{ title | sanitize }}</a></li>
+            {{ /nav:main }}
+            <li class="site-nav__cta"><a class="button" href="{{ pub_details:enquire_link }}">Make an enquiry <span aria-hidden="true">↗</span></a></li>
+        </ul>
+    </nav>
+</header>

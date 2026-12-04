@@ -1,0 +1,35 @@
+title: 'PinkCrab details'
+tabs:
+  main:
+    display: Main
+    instructions: 'Verified from pinkcrab.co.uk, Companies House (14867072) and the yarn demo footer on 3 Dec 2026. Do not add a phone number unless the owner confirms one.'
+    sections:
+      -
+        fields:
+          -
+            handle: legal_name
+            field: { type: text, display: 'Legal name', validate: [required] }
+          -
+            handle: registered_in
+            field: { type: text, display: 'Registered in' }
+          -
+            handle: company_number
+            field: { type: text, display: 'Company number', validate: [required] }
+          -
+            handle: registered_office
+            field: { type: text, display: 'Registered office', validate: [required] }
+          -
+            handle: email
+            field: { type: text, input_type: email, display: Email, validate: [required, email] }
+          -
+            handle: website
+            field: { type: text, input_type: url, display: Website }
+          -
+            handle: credit_prefix
+            field: { type: text, display: 'Credit line' }
+          -
+            handle: credit_name
+            field: { type: text, display: 'Credit link text' }
+          -
+            handle: credit_url
+            field: { type: text, input_type: url, display: 'Credit link address' }

@@ -1,0 +1,10 @@
+{{# Event row with date tile. Needs the events:upcoming loop variables (occurs_at, title, summary, url) #}}
+<li class="ruled-row event-row">
+    <div class="date-tile" aria-hidden="true"><span class="date-tile__day">{{ occurs_at | format('d') }}</span><span class="date-tile__month">{{ occurs_at | format('M') }}</span></div>
+    <div class="ruled-row__text">
+        <p class="eyebrow">{{ partial:partials/when }}</p>
+        <h3><a href="{{ url }}">{{ title | sanitize }}</a></h3>
+        <p>{{ summary | sanitize }}</p>
+    </div>
+    <span class="ruled-row__go" aria-hidden="true">↗</span>
+</li>

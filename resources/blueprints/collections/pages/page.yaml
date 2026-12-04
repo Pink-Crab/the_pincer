@@ -1,0 +1,54 @@
+title: Page
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            import: intro
+          -
+            handle: strip_image
+            field:
+              type: assets
+              display: 'Photo strip'
+              container: pub_images
+              max_files: 1
+              mode: grid
+              restrict: true
+              show_filename: false
+          -
+            handle: content
+            field:
+              type: bard
+              display: Content
+              buttons: [h2, h3, bold, italic, unorderedlist, orderedlist, anchor]
+              remove_empty_nodes: trim
+              smart_typography: true
+              link_collections: [pages]
+              container: pub_images
+              sets: false
+          -
+            handle: link_label
+            field: { type: text, display: 'Closing link label' }
+          -
+            handle: link
+            field: { type: link, display: 'Closing link' }
+          -
+            handle: show_enquiry_form
+            field: { type: toggle, display: 'Show the demo enquiry form', default: false, instructions: 'Used on the Enquire page.' }
+          -
+            import: enquiry_cta
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }
+          -
+            import: seo

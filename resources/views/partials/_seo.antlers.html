@@ -1,0 +1,3 @@
+<title>{{ if url == "/" }}{{ pub_details:pub_name | sanitize }}{{ else }}{{ title | sanitize }} · {{ pub_details:pub_name | sanitize }}{{ /if }}</title>
+<meta name="description" content="{{ (meta_description ?? standfirst ?? summary ?? pub_details:fiction_notice) | sanitize }}">
+{{ if config:pincer:noindex }}<meta name="robots" content="noindex, nofollow">{{ /if }}

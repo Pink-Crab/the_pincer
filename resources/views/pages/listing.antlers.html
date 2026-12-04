@@ -1,0 +1,62 @@
+{{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" }}
+{{ if strip_image }}<div class="strip">{{ partial:partials/picture :image="strip_image" preset="strip" }}</div>{{ /if }}
+
+{{ if source == 'menus' }}
+    <section class="listing">
+        <ul class="ruled">
+            {{ collection:menus limit="12" }}
+                {{ partial:partials/ruled_row :title="title" :summary="summary" :url="url" }}
+            {{ /collection:menus }}
+        </ul>
+        {{ if closing_note }}<p class="listing__note">{{ closing_note | sanitize }}</p>{{ /if }}
+    </section>
+{{ /if }}
+
+{{ if source == 'events' }}
+    {{ events:upcoming limit="1" }}
+        {{ partial:partials/split tone="cream" image_side="left" :eyebrow="'Next up'" :heading="title" :occurs_at="occurs_at" :text="summary" :link="url" link_label="Event details" :image="image" }}
+    {{ /events:upcoming }}
+    <section class="listing">
+        {{ if list_heading }}<h2>{{ list_heading | sanitize }}</h2>{{ /if }}
+        <ul class="ruled">
+            {{ events:upcoming limit="12" offset="1" }}
+                {{ partial:partials/event_row }}
+                {{ if no_results }}<li class="listing__note">No more nights are in the diary yet.</li>{{ /if }}
+            {{ /events:upcoming }}
+        </ul>
+        {{ if closing_note }}<p class="listing__note">{{ closing_note | sanitize }}</p>{{ /if }}
+    </section>
+{{ /if }}
+
+{{ if source == 'spaces' }}
+    {{ collection:spaces limit="12" }}
+        {{ partial:partials/split :tone="index % 2 == 0 ? 'sand' : 'cream'" :image_side="index % 2 == 0 ? 'right' : 'left'" :eyebrow="'0' ~ count ~ ' / ' ~ title ~ ' · up to ' ~ capacity_seated ~ ' seated'" :heading="title" :text="summary" :link="url" link_label="Explore the room" :image="image" }}
+    {{ /collection:spaces }}
+    {{ if cta_heading }}{{ partial:partials/cta :heading="cta_heading" :text="cta_text" }}{{ /if }}
+{{ /if }}
+
+{{ if source == 'people' }}
+    <section class="people">
+        {{ collection:people limit="24" }}
+            <article class="person">
+                <p class="eyebrow">0{{ count }} / {{ role | sanitize }}</p>
+                <h2>{{ title | sanitize }}</h2>
+                <p>{{ bio | sanitize }}</p>
+            </article>
+        {{ /collection:people }}
+    </section>
+{{ /if }}
+
+{{ if source == 'changes' }}
+    <section class="changes">
+        {{ collection:changes limit="24" }}
+            <article class="change">
+                <p class="eyebrow">{{ stage | sanitize }} · <time datetime="{{ month | format('Y-m') }}">{{ month | format('F Y') }}</time></p>
+                <h2>{{ title | sanitize }}</h2>
+                {{ body }}
+                {{ if related }}<p><a class="text-link" href="{{ related }}">{{ related_label | sanitize }} <span aria-hidden="true">↗</span></a></p>{{ /if }}
+                {{ if no_results }}<p>No changes have been published yet.</p>{{ /if }}
+            </article>
+        {{ /collection:changes }}
+    </section>
+{{ /if }}

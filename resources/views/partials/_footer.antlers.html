@@ -1,0 +1,31 @@
+<footer class="site-footer">
+    <div class="site-footer__grid">
+        <div>
+            <p class="site-footer__name">{{ pub_details:pub_name | sanitize }}</p>
+            <p class="eyebrow eyebrow--on-dark">{{ pub_details:region_line | sanitize }}</p>
+        </div>
+        <div>
+            <p class="eyebrow eyebrow--on-dark">Pub hours</p>
+            <p>{{ pub_details:hours | sanitize }}</p>
+        </div>
+        <nav aria-label="Further reading">
+            <ul class="site-footer__links">
+                {{ nav:footer max_depth="1" select="title|url" }}
+                    <li><a href="{{ url }}">{{ title | sanitize }} <span aria-hidden="true">↗</span></a></li>
+                {{ /nav:footer }}
+            </ul>
+        </nav>
+    </div>
+    <hr class="site-footer__rule">
+    <p class="site-footer__fiction">{{ pub_details:fiction_line | sanitize }}</p>
+    <p class="site-footer__notice">{{ pub_details:fiction_notice | sanitize }}</p>
+    <div class="site-footer__pinkcrab">
+        <p>{{ pinkcrab_details:legal_name | sanitize }}, registered in {{ pinkcrab_details:registered_in | sanitize }}.<br>
+            Company number: {{ pinkcrab_details:company_number | sanitize }}.<br>
+            Registered office: {{ pinkcrab_details:registered_office | sanitize }}.<br>
+            <a href="mailto:{{ pinkcrab_details:email | sanitize }}">{{ pinkcrab_details:email | sanitize }}</a>
+        </p>
+        <p>This is a <a href="{{ pinkcrab_details:website | sanitize }}">PinkCrab</a> site. {{ pinkcrab_details:credit_prefix | sanitize }}
+            <a href="{{ pinkcrab_details:credit_url | sanitize }}">{{ pinkcrab_details:credit_name | sanitize }}</a>.</p>
+    </div>
+</footer>

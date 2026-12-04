@@ -1,0 +1,7 @@
+{{# Page introduction band. Params: eyebrow, heading, standfirst, back_url, back_label #}}
+<section class="intro">
+    {{ if eyebrow }}<p class="eyebrow">{{ eyebrow | sanitize }}</p>{{ /if }}
+    <h1>{{ heading | sanitize }}</h1>
+    {{ if standfirst }}<p class="intro__standfirst">{{ standfirst | sanitize }}</p>{{ /if }}
+    {{ if back_url }}<p><a class="text-link" href="{{ back_url }}"><span aria-hidden="true">←</span> {{ back_label | sanitize }}</a></p>{{ /if }}
+</section>

@@ -1,0 +1,80 @@
+title: Event
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            handle: summary
+            field: { type: text, display: 'List summary', validate: [required, 'max:140'] }
+          -
+            handle: eyebrow
+            field: { type: text, display: 'Eyebrow', instructions: 'e.g. "PUB DIARY / QUIZ NIGHT".' }
+          -
+            handle: starts_at
+            field:
+              type: date
+              display: 'Starts'
+              time_enabled: true
+              time_required: true
+              mode: single
+              full_width: true
+              validate: [required]
+          -
+            handle: ends_at
+            field: { type: date, display: Ends, time_enabled: true, mode: single, full_width: true }
+          -
+            handle: repeats
+            field:
+              type: button_group
+              display: Repeats
+              default: none
+              options: { none: Once, monthly_same_weekday: 'Monthly, same weekday (e.g. third Thursday)' }
+          -
+            handle: repeat_until
+            field: { type: date, display: 'Repeat until', mode: single, if: { repeats: 'equals monthly_same_weekday' } }
+          -
+            handle: skip_dates
+            field:
+              type: list
+              display: 'Skipped nights'
+              instructions: 'Dates (YYYY-MM-DD) when a repeating night does not run.'
+              if: { repeats: 'equals monthly_same_weekday' }
+          -
+            handle: recurrence_note
+            field: { type: text, display: 'Regular night note', instructions: 'e.g. "Third Thursday of the month".' }
+          -
+            handle: room
+            field: { type: entries, display: Room, collections: [spaces], max_items: 1, create: false }
+          -
+            import: picture
+          -
+            handle: practical_heading
+            field: { type: text, display: 'Practical details heading' }
+          -
+            handle: practical_details
+            field:
+              type: bard
+              display: 'Practical details'
+              buttons: [bold, italic, unorderedlist, anchor]
+              remove_empty_nodes: trim
+              sets: false
+          -
+            handle: price_note
+            field: { type: text, display: 'Price note' }
+          -
+            import: enquiry_cta
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }
+          -
+            import: seo

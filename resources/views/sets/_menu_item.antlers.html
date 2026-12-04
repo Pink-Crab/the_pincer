@@ -1,0 +1,7 @@
+<div class="dish">
+    <div>
+        <h3>{{ dish_name | sanitize }}</h3>
+        <p>{{ description | sanitize }}{{ if dietary }} · {{ dietary | sanitize }}{{ /if }}</p>
+    </div>
+    <p class="dish__price">{{ price | sanitize }}</p>
+</div>

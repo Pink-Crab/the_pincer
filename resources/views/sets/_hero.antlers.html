@@ -1,0 +1,10 @@
+<section class="hero">
+    <div class="hero__photo">{{ partial:partials/picture :image="image" preset="hero" eager="true" }}</div>
+    <div class="hero__copy">
+        {{ if eyebrow }}<p class="eyebrow eyebrow--on-dark">{{ eyebrow | sanitize }}</p>{{ /if }}
+        <h1>{{ heading | sanitize | replace('/', '<br>') }}</h1>
+        <p>{{ text | sanitize }}</p>
+        {{ if button_link }}<a class="button" href="{{ button_link }}">{{ button_label | sanitize }} <span aria-hidden="true">↗</span></a>{{ /if }}
+    </div>
+    {{ if caption }}<p class="hero__caption eyebrow">{{ caption | sanitize }}</p>{{ /if }}
+</section>

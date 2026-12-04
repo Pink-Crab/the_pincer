@@ -1,0 +1,50 @@
+title: Space
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            handle: capacity_seated
+            field: { type: integer, display: 'Seated capacity', validate: [required, 'min:1'] }
+          -
+            handle: summary
+            field: { type: textarea, display: Summary, rows: 2, validate: [required, 'max:240'] }
+          -
+            import: picture
+          -
+            handle: access_notes
+            field: { type: textarea, display: 'Good to know', rows: 3 }
+          -
+            handle: gallery_label
+            field: { type: text, display: 'Gallery label', instructions: 'e.g. "WINDOW TABLE".' }
+          -
+            handle: gallery
+            field:
+              type: assets
+              display: Gallery
+              container: pub_images
+              mode: grid
+              max_files: 8
+              restrict: true
+              show_filename: false
+          -
+            handle: cta_heading
+            field: { type: text, display: 'Enquiry heading' }
+          -
+            handle: cta_text
+            field: { type: textarea, display: 'Enquiry text', rows: 2 }
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }
+          -
+            import: seo

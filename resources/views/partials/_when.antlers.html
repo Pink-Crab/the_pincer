@@ -1,0 +1,2 @@
+{{# The one date format for events: "Thu 17 Dec 2026 · 7:30pm". Needs occurs_at #}}
+<time datetime="{{ occurs_at | format('c') }}">{{ occurs_at | format('D j M Y') }} · {{ occurs_at | pub_time }}</time>

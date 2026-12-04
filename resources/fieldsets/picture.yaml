@@ -1,0 +1,13 @@
+title: Picture
+fields:
+  -
+    handle: image
+    field:
+      type: assets
+      display: Image
+      container: pub_images
+      max_files: 1
+      mode: grid
+      restrict: true
+      show_filename: false
+      validate: [required]
