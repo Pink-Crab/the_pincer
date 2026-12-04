@@ -40,9 +40,9 @@ sections:
   type: feature
   enabled: true
   eyebrow: 03 / What’s on
-  heading: Ask how this site was built.
-  text: A made-up Q&A night with Glynn Quelch of PinkCrab, on a fictional date. The questions are real ones, answered from the record of how the box planned and built this site.
-  link_label: Read the Q&A
+  heading: A night on how this site was made.
+  text: A made-up talk night with Glynn Quelch of PinkCrab, on a fictional date. It follows how the in-a-box assistant planned and built this site, and what it does for a real pub after launch. Nothing to book.
+  link_label: See the talk listing
   link: entry::584d920f-06c2-46ac-8f08-e9ab54d0f961
   image_side: left
   tone: ink

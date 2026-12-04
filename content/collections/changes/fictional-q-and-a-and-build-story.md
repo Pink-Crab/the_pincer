@@ -6,7 +6,7 @@ month: '2026-12-04'
 stage: Local feature branch · content
 source: manual
 related: entry::584d920f-06c2-46ac-8f08-e9ab54d0f961
-related_label: Read the fictional Q&A
+related_label: See the fictional talk listing
 body:
 - type: paragraph
   content:

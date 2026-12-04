@@ -1,105 +1,105 @@
 ---
 id: 584d920f-06c2-46ac-8f08-e9ab54d0f961
 blueprint: event
-title: 'Q&A with Glynn Quelch'
-eyebrow: 'Pub diary / Fictional Q&A'
-summary: 'A made-up Q&A on a fictional date about how the box took this site from plan to build. Nobody can attend.'
+title: 'Talk night with Glynn Quelch of PinkCrab (fictional)'
+eyebrow: 'Pub diary / Talk night (fictional)'
+summary: 'A made-up talk night on a fictional date about how PinkCrab’s in-a-box assistant took this site from plan to build. Not bookable.'
 starts_at: '2027-02-10 19:30'
 repeats: none
 room: 086a4678-2684-46fb-a0d2-cb382427c21b
 image: the-snug-fireside.jpg
-practical_heading: 'Questions, answered from the build record.'
+practical_heading: 'Pull up a chair in the Snug.'
 practical_details:
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'This Q&A never happens. The date above is made up, there are no tickets and nobody can turn up. Glynn Quelch of PinkCrab has not said any of the answers below. Each one comes from the record of how this site was actually made.'
-  -
-    type: heading
-    attrs:
-      level: 3
-    content:
-      -
-        type: text
-        text: 'Who planned the site?'
+        text: 'This listing is made up. The date is fictional, Glynn isn’t booked, there are no tickets and nobody can turn up. It shows how a real pub would put a talk night in its diary.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'MultiVac, the AI assistant in the in-a-box.online box. It went through the supplied pub designs artboard by artboard, then wrote the plan in Planning (the box runs Trilium Notes for that) before any code. The plan covers the page map, the content model, the build order and the tests the work had to pass.'
-  -
-    type: heading
-    attrs:
-      level: 3
-    content:
-      -
-        type: text
-        text: 'Who built it?'
+        text: 'If it were real, Glynn Quelch of PinkCrab would be in the Snug from 7:30pm to talk about this website. PinkCrab is the Nottinghamshire team behind the in-a-box.online box, and the Pink Pincer site was planned and built by MultiVac, the AI assistant inside it. The evening would follow the site from the first plan to the page you’re reading, then on to what the same box does for a real pub once its site is live.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'MultiVac again, on the box’s own dev server. It made the Statamic collections, blueprints and templates on a feature branch, with automated tests for repeating event dates, the enquiry form, image uploads and security headers.'
-  -
-    type: heading
-    attrs:
-      level: 3
-    content:
+        marks:
+          -
+            type: bold
+        text: 'Planning. '
       -
         type: text
-        text: 'Can the pub staff change it?'
+        text: 'The supplied pub designs, gone through artboard by artboard and turned into a plan in Planning (Trilium Notes on the box), with a page map, a content model and tests, before any code.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Yes. Every menu, event and room is an entry in Statamic’s control panel, and live preview shows a change before it goes public. This Q&A is one of those entries, so an editor can move it, rename it or take it down.'
-  -
-    type: heading
-    attrs:
-      level: 3
-    content:
+        marks:
+          -
+            type: bold
+        text: 'Building. '
       -
         type: text
-        text: 'How was it checked?'
+        text: 'Statamic collections, templates and automated tests, made on the box’s dev server on a feature branch.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Pages were opened in a browser at desktop and phone widths, the logs were read after each pass, and the code was scored against PinkCrab’s written site rules. What the reviews found was fixed on the same branch.'
-  -
-    type: heading
-    attrs:
-      level: 3
-    content:
+        marks:
+          -
+            type: bold
+        text: 'Content. '
       -
         type: text
-        text: 'What would the box do for a real pub?'
+        text: 'Menus, events and rooms are entries any editor can change, with live preview before anything goes public. This listing is one of them.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'Carry on past the build. It can deploy to the pub’s host after a dry run. Before an rsync or SFTP deploy to production it backs up what’s about to change, and if that backup fails nothing goes out unless the owner says so. It can run search and AI search checks over time, and draft emails and social posts. Nothing goes live and no email goes out until the owner says yes.'
-  -
-    type: heading
-    attrs:
-      level: 3
-    content:
+        marks:
+          -
+            type: bold
+        text: 'Looking after a site. '
       -
         type: text
-        text: 'And what hasn’t happened here?'
+        text: 'Updates, the site’s own tests and the box’s checks for accessibility, broken links and security headers, with fixes waiting for the owner’s say-so.'
   -
     type: paragraph
     content:
       -
         type: text
-        text: 'The Pincer has never left the dev box. There is no host, no mailing list and no calendar behind it, because it’s a demo. Its only backup is one copy of the dev site, taken by hand. The '
+        marks:
+          -
+            type: bold
+        text: 'Backups. '
+      -
+        type: text
+        text: 'Before an rsync or SFTP deploy to production the box backs up what’s about to change, and if that backup fails nothing goes out unless the owner says so. A dev site can be backed up every night too.'
+  -
+    type: paragraph
+    content:
+      -
+        type: text
+        marks:
+          -
+            type: bold
+        text: 'Marketing and measuring. '
+      -
+        type: text
+        text: 'Email campaigns and social posts drafted through the services the owner connects, search and AI search checks, and Search Console or analytics alongside. No email goes out until the owner approves it.'
+  -
+    type: paragraph
+    content:
+      -
+        type: text
+        text: 'Most of that list hasn’t happened to the Pincer. It has never left the dev box. Its one backup is a copy of the dev site that Glynn took by hand on 4 December 2026, and automatic dev backups are off. There’s no live site, no production backup, and no email or social post has gone out for it. The '
       -
         type: text
         marks:
@@ -113,7 +113,7 @@ practical_details:
         text: 'Built with Statamic page'
       -
         type: text
-        text: ' has the fuller story, with the parts of the site you can open.'
-cta_heading: 'Questions of your own?'
-cta_text: 'This Q&A is fictional and isn’t bookable. The demo form shows how a real enquiry would work.'
+        text: ' has the whole story.'
+cta_heading: 'Fancy a night like this?'
+cta_text: 'This talk is fictional and isn’t bookable. The demo form shows how a real enquiry would work.'
 ---
