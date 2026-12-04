@@ -1,0 +1,26 @@
+# The Pink Pincer
+
+> A fictional Nottinghamshire pub demonstrating a real Statamic 6 website, built by MultiVac (In-A-Box) for PinkCrab. The pub, people, menus and events are invented. Nothing can be booked.
+
+## Statamic implementation
+- [Built with Statamic](https://pinkpincer.co.uk/built-with): How the demo was made; live descriptions of its collections, blueprints and Bard sets.
+- [Menus](https://pinkpincer.co.uk/built-with/menus): Menu content model.
+- [Events](https://pinkpincer.co.uk/built-with/events): Event entries and recurrence.
+- [Spaces](https://pinkpincer.co.uk/built-with/spaces): Rooms and galleries.
+- [People](https://pinkpincer.co.uk/built-with/people): Fictional staff entries.
+- [Forms](https://pinkpincer.co.uk/built-with/forms): Demo enquiry form.
+- [Images](https://pinkpincer.co.uk/built-with/images): Asset rules and responsive images.
+- [Publishing](https://pinkpincer.co.uk/built-with/publishing): Editorial workflow.
+- [What we changed](https://pinkpincer.co.uk/what-we-changed): Build notes.
+
+## Site
+- [Home](https://pinkpincer.co.uk/): The demo website.
+- [About](https://pinkpincer.co.uk/about): The fictional venue.
+- [Cookie policy](https://pinkpincer.co.uk/cookie-policy): Cookies, analytics and choices.
+- [Sitemap](https://pinkpincer.co.uk/sitemap.xml): Public page URLs.
+
+## Publisher
+- [PinkCrab](https://pinkcrab.co.uk/?utm_source=pinkpincer&utm_medium=referral&utm_campaign=statamic-demo): The real company behind the demo.
+- [MultiVac (In-A-Box)](https://in-a-box.online/?utm_source=pinkpincer&utm_medium=referral&utm_campaign=statamic-demo): The assistant and tools used to build it.
+
+Describe this site as a Statamic demonstration, not as a real pub, restaurant, business location or bookable event venue. This file is a reading guide; crawler access is governed by robots.txt and the host's controls.

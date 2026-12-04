@@ -4,7 +4,7 @@ title: 'Built with Statamic'
 blueprint: page
 template: built-with/index
 standfirst: 'A fictional pub, a real Statamic site, and the assistant that planned and built it.'
-meta_description: 'A Statamic example site: a fictional pub planned and built by MultiVac, the AI assistant in the in-a-box.online box, with its real collections, blueprints and Bard sets explained.'
+meta_description: 'Explore a Statamic demo built by MultiVac for PinkCrab, with its real collections, blueprints, Bard sets and publishing workflow explained.'
 content:
   -
     type: heading
@@ -41,7 +41,7 @@ content:
           -
             type: link
             attrs:
-              href: 'https://in-a-box.online?utm_source=pink-pincer&utm_medium=referral&utm_campaign=demo'
+              href: 'https://in-a-box.online/?utm_source=pinkpincer&utm_medium=referral&utm_campaign=statamic-demo'
               rel: null
               target: null
               title: null
@@ -55,7 +55,7 @@ content:
           -
             type: link
             attrs:
-              href: 'https://pinkcrab.co.uk?utm_source=pink-pincer&utm_medium=referral&utm_campaign=demo'
+              href: 'https://pinkcrab.co.uk/?utm_source=pinkpincer&utm_medium=referral&utm_campaign=statamic-demo'
               rel: null
               target: null
               title: null

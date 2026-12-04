@@ -1,0 +1,24 @@
+{{ partial:partials/intro :heading="title" :standfirst="standfirst" }}
+<section class="prose cookie-policy">
+    <p>Last updated: 4 December 2026.</p>
+    <p>The Pink Pincer is a fictional pub and a real Statamic demonstration website. It is operated by {{ pinkcrab_details:legal_name | sanitize }} (company number {{ pinkcrab_details:company_number | sanitize }}), registered at {{ pinkcrab_details:registered_office | sanitize }}. Questions about this policy can be sent to <a href="mailto:{{ pinkcrab_details:email | sanitize }}">{{ pinkcrab_details:email | sanitize }}</a>.</p>
+    <h2>What cookies and browser storage do</h2>
+    <p>Cookies are small pieces of information stored by your browser. Local storage can also remember information between visits. We use essential storage to operate the site and remember privacy choices. Optional analytics and session recordings start only after you choose to allow them.</p>
+    <h2>Essential storage</h2>
+    <p>The site uses a session cookie and may set an XSRF-TOKEN cookie to protect form submissions. Session storage keeps the demo enquiry form and its security checks working. Session cookies expire according to the site's session settings. Cloudflare provides hosting security and Turnstile checks on the enquiry form; it may use security cookies such as cf_clearance or __cf_bm when required. These are not advertising cookies.</p>
+    <p>We remember your choices in local storage under <code>pincer-consent-v1</code> for 180 days, then ask again. This record contains your choices and their expiry date. It is not an advertising identifier. If browser storage is blocked, we can remember your choice only while the page remains open.</p>
+    <h2>Cookie-free statistics</h2>
+    <p>We use Umami, hosted at stats.pinkcrab.co.uk, to count page visits and referring sources without setting analytics cookies. It runs on the public production site, including when optional cookies are rejected. We do not send URL query strings or fragments to Umami, and the tracker honours the browser's Do Not Track setting.</p>
+    <h2>Optional Google Analytics</h2>
+    <p>If you allow Google Analytics, we load it through Google Tag Manager to understand visits, traffic sources and links followed to other websites. Google Analytics can use cookies such as <code>_ga</code> and <code>_ga_*</code> to distinguish visits. Their lifetime depends on the Analytics configuration. Our consent signals keep advertising storage, advertising user data and advertising personalisation denied.</p>
+    <p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+    <h2>Optional Microsoft Clarity</h2>
+    <p>If you allow Microsoft Clarity, it collects page interaction information, including clicks, scrolling and session recordings, to help us improve the site. It can set <code>_clck</code> and <code>_clsk</code> cookies to connect activity with a visitor and a session. Clarity may also use cookies on Microsoft domains. Enquiry form content is marked for masking. We send Clarity an analytics consent signal and keep its advertising consent denied.</p>
+    <p>See <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies">Microsoft's current Clarity cookie information</a> and <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>.</p>
+    <h2>Your choices</h2>
+    <p>Use Accept all optional, Reject all optional or Choose settings in the privacy banner. You can allow Google Analytics and Clarity separately. You can reopen Cookie settings in the footer at any time. Withdrawing consent reloads the page to stop the optional scripts and removes the known first-party analytics cookies; we cannot remove cookies set on another company's domain. Withdrawal does not erase information already collected by those services.</p>
+    <p><button type="button" class="button" data-cookie-settings hidden>Cookie settings</button></p>
+    <p>You can also delete or block cookies and local storage in your browser. Deleting your saved preference makes us ask again. With JavaScript disabled, these analytics scripts do not load. Optional analytics do not run on development hosts or preview pages.</p>
+    <h2>Changes to this policy</h2>
+    <p>We will update this page when the services or storage we use change. The date above shows when this policy was last revised.</p>
+</section>

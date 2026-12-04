@@ -1,3 +1,5 @@
+import './cookies.js';
+
 // Mobile navigation: a "Menu ☰" / "Close ×" toggle. Without JavaScript the links simply stay visible.
 const nav = document.querySelector('[data-nav]');
 const toggle = nav?.querySelector('[data-nav-toggle]');

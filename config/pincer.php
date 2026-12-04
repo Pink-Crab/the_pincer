@@ -1,8 +1,13 @@
 <?php
 
 return [
-    // Fictional demo: pages carry noindex until the owner decides otherwise.
-    'noindex' => env('PINCER_NOINDEX', true),
+    'site_url' => 'https://pinkpincer.co.uk',
+
+    'analytics' => [
+        'gtm_id' => 'GTM-KJWGQ8ZR',
+        'clarity_id' => 'zo03p4ixcs',
+        'umami_id' => '794d66af-fe35-4a58-9369-d8a27494ce82',
+    ],
 
     // The local form must be explicitly enabled on the dev box. Production defaults to off.
     // Its recipient is the email field of the pinkcrab_details global (App\Support\LocalEnquiry::recipient).
