@@ -2,7 +2,7 @@
 id: 3cae6728-14a4-41de-8d6d-e25021aeb4cc
 title: Home
 blueprint: home
-meta_description: The Pink Pincer is a fictional Nottinghamshire country pub, built as a PinkCrab demo. Nothing here can be booked.
+meta_description: A fictional Nottinghamshire pub on a real Statamic site planned and built by MultiVac, PinkCrab’s in-a-box AI assistant. Nothing here can be booked.
 sections:
 - id: a47c0ec4-5940-4854-81c2-c5e477d128d4
   type: hero

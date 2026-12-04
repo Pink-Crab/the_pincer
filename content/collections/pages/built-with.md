@@ -198,7 +198,7 @@ content:
                 text: 'Backups. '
               -
                 type: text
-                text: 'The box can back a development site up, back a live site up before a release, and keeps its own daily backup. No backup of this demo has been taken.'
+                text: 'Backups are a feature of the box, but this box has no backup storage set up and no recorded backup, so no backup of this demo has been taken and none is promised.'
       -
         type: list_item
         content:

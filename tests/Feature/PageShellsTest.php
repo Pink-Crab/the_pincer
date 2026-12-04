@@ -25,13 +25,14 @@ class PageShellsTest extends TestCase
     {
         $this->get($uri)
             ->assertOk()
-            ->assertSee('Fictional demo by PinkCrab · Not a real venue', false)
+            ->assertSee('Fictional demo, not a real venue and nothing can be booked.', false)
+            ->assertSee('planned and built by MultiVac', false)
             ->assertSee('is a fictional pub', false)
             ->assertSee('nothing here can be booked', false)
             ->assertSee('PINKCRAB LIMITED', false)
             ->assertSee('14867072', false)
             ->assertSee('hello@pinkcrab.co.uk', false)
-            ->assertSee('created and maintained by', false)
+            ->assertSee('A PinkCrab project planned and built by', false)
             ->assertSee('MultiVac (In-A-Box)', false)
             ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
             ->assertDontSee('Book now', false);

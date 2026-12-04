@@ -100,7 +100,8 @@ class BuiltWithTest extends TestCase
             ->assertSee('planned and built by MultiVac', false)
             ->assertSee('What was actually done here', false)
             ->assertSee('not yet done for this demo', false)
-            ->assertSee('No backup of this demo has been taken', false)
+            ->assertSee('no recorded backup, so no backup of this demo has been taken and none is promised', false)
+            ->assertDontSee('daily backup', false)
             ->assertSee('href="https://in-a-box.online"', false)
             ->assertSee('href="https://pinkcrab.co.uk"', false);
 
