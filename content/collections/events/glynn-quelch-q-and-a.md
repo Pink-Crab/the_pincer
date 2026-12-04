@@ -99,7 +99,7 @@ practical_details:
     content:
       -
         type: text
-        text: 'Most of that list hasn’t happened to the Pincer. It has never left the dev box. Its one backup is a copy of the dev site that Glynn took by hand on 4 December 2026, and automatic dev backups are off. There’s no live site, no production backup, and no email or social post has gone out for it. The '
+        text: 'MultiVac planned, built and tested the Pincer this way on the dev box, and its dev site already has a backup. The box backs a dev site up whenever the owner asks, or automatically every night and after a big change. The '
       -
         type: text
         marks:

@@ -76,12 +76,15 @@ class FictionalTalkNightTest extends TestCase
         $this->assertStringNotContainsString('Glynn says', $listing);
     }
 
-    public function test_the_backup_claims_are_one_manual_dev_backup_and_no_promise_for_the_pincer(): void
+    public function test_the_backups_are_sold_as_what_the_box_does_without_claiming_an_automatic_pincer_run(): void
     {
         $this->get('/whats-on/glynn-quelch-q-and-a')
             ->assertOk()
-            ->assertSee('Its one backup is a copy of the dev site that Glynn took by hand on 4 December 2026, and automatic dev backups are off.', false)
-            ->assertSee('There’s no live site, no production backup, and no email or social post has gone out for it.', false)
+            ->assertSee('MultiVac planned, built and tested the Pincer this way on the dev box, and its dev site already has a backup.', false)
+            ->assertSee('The box backs a dev site up whenever the owner asks, or automatically every night and after a big change.', false)
+            ->assertDontSee('hasn’t happened to the Pincer', false)
+            ->assertDontSee('automatic dev backups are off', false)
+            ->assertDontSee('no production backup', false)
             ->assertSee('Before an rsync or SFTP deploy to production the box backs up what’s about to change, and if that backup fails nothing goes out unless the owner says so.', false)
             ->assertDontSee('back the live site up before each deploy', false)
             ->assertDontSee('The Pincer is backed up', false)
@@ -115,7 +118,7 @@ class FictionalTalkNightTest extends TestCase
             ->assertOk()
             ->assertSee('What MultiVac did on this site', false)
             ->assertSee('What the box does for a real site', false)
-            ->assertSee('Some of that list happened on the Pincer and some didn’t.', false)
+            ->assertSee('Its dev site has a backup too.', false)
             ->assertSee('made-up talk night in the pub diary', false)
             ->assertDontSee('made-up Q&amp;A in the pub diary', false)
             ->assertSee('href="/whats-on/glynn-quelch-q-and-a"', false);

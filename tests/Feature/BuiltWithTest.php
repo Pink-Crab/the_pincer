@@ -154,13 +154,14 @@ class BuiltWithTest extends TestCase
             ->assertSee('What MultiVac did on this site', false)
             ->assertSee('What the box does for a real site', false)
             ->assertSeeInOrder([
-                'Some of that list happened on the Pincer and some didn’t.',
-                'MultiVac edited its pages and entries through the CMS, changed the Q&amp;A in the control panel and tested the pages on the dev box',
-                'Nothing after the build has happened.',
-                'The Pincer has no host, so nobody has deployed it, backed up a live copy or looked after one.',
-                'Its dev site has one backup, taken by hand on 4 December 2026, and isn’t backed up on a schedule.',
-                'There’s no search tracking, mailing list, marketing, analytics or calendar',
+                'MultiVac edited the Pincer’s pages and entries through the CMS, wrote the made-up talk listing as an event entry and tested the pages on the dev box',
+                'Its dev site has a backup too.',
+                'The box backs a dev site up whenever the owner asks, and can do it automatically every night and after a big change.',
+                'made-up talk night in the pub diary',
             ], false)
+            ->assertDontSee('Nothing after the build has happened', false)
+            ->assertDontSee('Q&amp;A in the control panel', false)
+            ->assertDontSee('some didn’t', false)
             ->assertSee('Before an rsync or SFTP deploy to production, it backs up the files the deploy will change', false)
             ->assertSee('If that backup fails, nothing goes out unless the owner says so.', false)
             ->assertSee('A git deploy copies nothing first', false)

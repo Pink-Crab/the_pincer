@@ -282,7 +282,7 @@ content:
     content:
       -
         type: text
-        text: 'Some of that list happened on the Pincer and some didn’t. MultiVac edited its pages and entries through the CMS, changed the Q&A in the control panel and tested the pages on the dev box, as the list above says. Nothing after the build has happened. The Pincer has no host, so nobody has deployed it, backed up a live copy or looked after one. Its dev site has one backup, taken by hand on 4 December 2026, and isn’t backed up on a schedule. There’s no search tracking, mailing list, marketing, analytics or calendar, and nobody has tried its enquiry form anywhere but the dev box. The '
+        text: 'MultiVac edited the Pincer’s pages and entries through the CMS, wrote the made-up talk listing as an event entry and tested the pages on the dev box, as the list above says. Its dev site has a backup too. The box backs a dev site up whenever the owner asks, and can do it automatically every night and after a big change. The '
       -
         type: text
         text: 'made-up talk night in the pub diary'
