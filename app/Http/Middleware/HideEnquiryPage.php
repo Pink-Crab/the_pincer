@@ -8,8 +8,8 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * The enquiry page is a normal pages entry, so Statamic would serve it everywhere. Outside the demo environments it
- * answers 404 instead, so nobody reaches a form that cannot send yet.
+ * The enquiry page is a normal pages entry, so Statamic would serve it everywhere. When LocalEnquiry::listed() is
+ * false it answers 404 instead.
  */
 class HideEnquiryPage
 {

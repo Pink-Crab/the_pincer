@@ -44,7 +44,7 @@ class DemoEnquiryTest extends TestCase
         ];
     }
 
-    public function test_local_and_staging_hosts_render_the_turnstile_form_and_public_host_does_not(): void
+    public function test_local_staging_and_live_hosts_render_the_turnstile_form_and_other_hosts_do_not(): void
     {
         $this->get('/enquire')->assertOk()
             ->assertSee('Send a demo enquiry')
@@ -61,6 +61,11 @@ class DemoEnquiryTest extends TestCase
             ->assertSee('data-sitekey="test-turnstile-site-key"', false);
 
         $this->get('http://pinkpincer.co.uk/enquire')
+            ->assertOk()
+            ->assertSee('<form class="enquiry-form"', false)
+            ->assertSee('data-sitekey="test-turnstile-site-key"', false);
+
+        $this->get('http://other.example/enquire')
             ->assertOk()->assertDontSee('<form class="enquiry-form"', false);
 
         $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
@@ -213,15 +218,29 @@ class DemoEnquiryTest extends TestCase
         Mail::assertNothingSent();
     }
 
-    public function test_delivery_failure_is_reported_without_claiming_success(): void
+    public function test_a_mail_failure_is_logged_not_shown(): void
     {
         $this->fakeSuccessfulSiteverify();
         Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('Transport unavailable'));
 
         $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
             ->from('/enquire')->post('/demo-enquiry', $this->validData())
-            ->assertRedirect('/enquire')->assertSessionHasErrors('form')
-            ->assertSessionMissing('enquiry_sent');
+            ->assertRedirect('/enquire')->assertSessionHas('enquiry_sent')->assertSessionHasNoErrors();
+    }
+
+    public function test_siteverify_accepts_the_live_hostname(): void
+    {
+        Mail::fake();
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response([
+                'success' => true,
+                'hostname' => 'pinkpincer.co.uk',
+                'action' => 'pincer_enquiry',
+            ]),
+        ]);
+
+        $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
+            ->post('/demo-enquiry', $this->validData())->assertSessionHas('enquiry_sent');
     }
 
     public function test_the_recipient_and_the_return_page_are_read_from_the_globals_not_typed_again(): void

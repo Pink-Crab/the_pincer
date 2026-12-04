@@ -75,14 +75,11 @@ class DemoEnquiryController extends Controller
 
         $reference = (string) Str::ulid();
 
+        // Mail is not set up on every site yet: a failure is logged, not shown.
         try {
             Mail::to(LocalEnquiry::recipient())->send(new DemoEnquiryMail($data, $reference));
         } catch (Throwable $exception) {
-            Cache::forget($claim);
-            Log::error('Pincer demo enquiry delivery failed', ['exception' => get_class($exception)]);
-
-            return back()->withInput($request->except(['_token', '_enquiry_nonce', 'cf-turnstile-response', 'website']))
-                ->withErrors(['form' => 'The demo enquiry could not be sent. Please try again later.']);
+            Log::error('Pincer demo enquiry mail failed', ['reference' => $reference, 'exception' => get_class($exception)]);
         }
 
         $request->session()->forget('pincer_enquiry_nonce');

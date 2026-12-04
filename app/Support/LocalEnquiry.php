@@ -13,16 +13,16 @@ final class LocalEnquiry
 
     private const EVENT = ['event' => 'An event'];
 
-    /** The only environments where the demo enquiry page and its links exist. */
+    /** Environments where the enquiry page and its links always exist. */
     private const DEMO_ENVIRONMENTS = ['local', 'testing'];
 
-    /**
-     * Whether the enquiry page and every "Make an enquiry" link are shown. Off in any other environment, whatever
-     * PINCER_LOCAL_ENQUIRY_ENABLED says, until the live form has server-side Turnstile checks and authenticated mail.
-     */
+    /** Hosts the form answers on, and that Turnstile's siteverify may name. */
+    public const HOSTS = ['pink-pincer.pinkcrab.space', 'pinkpincer.co.uk', 'www.pinkpincer.co.uk'];
+
+    /** Whether the enquiry page and every "Make an enquiry" link are shown: the demo environments, or PINCER_LOCAL_ENQUIRY_ENABLED. */
     public static function listed(): bool
     {
-        return app()->environment(self::DEMO_ENVIRONMENTS);
+        return app()->environment(self::DEMO_ENVIRONMENTS) || (bool) config('pincer.local_enquiry_enabled');
     }
 
     public static function available(Request $request): bool
@@ -32,12 +32,8 @@ final class LocalEnquiry
         }
 
         // The dev site's trusted proxy rewrites Host from its own forwarded-host value before PHP.
-        // Do not parse X-Forwarded-Host here: only the exact staging hostname and loopback are allowed.
-        return in_array(strtolower($request->getHost()), [
-            '127.0.0.1',
-            'localhost',
-            'pink-pincer.pinkcrab.space',
-        ], true);
+        // Do not parse X-Forwarded-Host here: only the exact site hostnames and loopback are allowed.
+        return in_array(strtolower($request->getHost()), ['127.0.0.1', 'localhost', ...self::HOSTS], true);
     }
 
     /**

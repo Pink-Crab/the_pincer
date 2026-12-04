@@ -8,8 +8,6 @@ final class TurnstileVerifier
 {
     private const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
-    private const EXPECTED_HOSTNAME = 'pink-pincer.pinkcrab.space';
-
     private const EXPECTED_ACTION = 'pincer_enquiry';
 
     public function configured(): bool
@@ -48,7 +46,7 @@ final class TurnstileVerifier
         return $response->successful()
             && is_array($result)
             && ($result['success'] ?? false) === true
-            && ($result['hostname'] ?? null) === self::EXPECTED_HOSTNAME
+            && in_array($result['hostname'] ?? null, LocalEnquiry::HOSTS, true)
             && ($result['action'] ?? null) === self::EXPECTED_ACTION;
     }
 

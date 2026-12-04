@@ -10,8 +10,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
- * Outside local and testing the enquiry page answers 404, nothing links to it and the form endpoint refuses posts,
- * even with PINCER_LOCAL_ENQUIRY_ENABLED on, until the live form has Turnstile checks and authenticated mail.
+ * Outside local and testing, with PINCER_LOCAL_ENQUIRY_ENABLED off, the enquiry page answers 404, nothing links to it
+ * and the form endpoint refuses posts. With it on, the live site shows the page and its Turnstile form.
  */
 class EnquiryProductionGateTest extends TestCase
 {
@@ -21,7 +21,7 @@ class EnquiryProductionGateTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config()->set('pincer.local_enquiry_enabled', true);
+        config()->set('pincer.local_enquiry_enabled', false);
         config()->set('services.turnstile.site_key', 'test-turnstile-site-key');
         config()->set('services.turnstile.secret_key', 'test-turnstile-secret-key');
         RateLimiter::clear('pincer-enquiry:'.hash('sha256', '127.0.0.1'));
@@ -78,8 +78,20 @@ class EnquiryProductionGateTest extends TestCase
         Mail::assertNothingSent();
     }
 
+    public function test_production_with_the_form_enabled_shows_the_page_form_and_links_on_the_live_host(): void
+    {
+        $this->app->detectEnvironment(fn () => 'production');
+        config()->set('pincer.local_enquiry_enabled', true);
+
+        $this->get('http://pinkpincer.co.uk/enquire')->assertOk()
+            ->assertSee('<form class="enquiry-form"', false)
+            ->assertSee('data-sitekey="test-turnstile-site-key"', false);
+        $this->get('http://pinkpincer.co.uk/')->assertOk()->assertSee('href="/enquire"', false);
+    }
+
     public function test_the_local_demo_keeps_its_page_form_and_links(): void
     {
+        config()->set('pincer.local_enquiry_enabled', true);
         $this->get('/enquire')->assertOk()
             ->assertSee('<form class="enquiry-form"', false)
             ->assertSee('Fictional demo by PinkCrab', false);
