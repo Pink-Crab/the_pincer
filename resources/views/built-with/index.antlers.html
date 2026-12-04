@@ -4,28 +4,28 @@
     <section class="docs__body">
         <div class="docs__notes prose">{{ content }}</div>
 
-        <p class="docs__label">BUILD NOTES</p>
+        <h2 class="docs__label">BUILD NOTES</h2>
         <ol class="docs__topics">
             {{ collection:docs sort="eyebrow:asc" limit="50" }}
-                <li><span>0{{ count }}</span><div><h2><a href="{{ url | sanitize }}">{{ title | sanitize }}</a></h2><p>{{ standfirst | sanitize }}</p></div><a href="{{ url | sanitize }}" aria-label="Read {{ title | sanitize }}">↗</a></li>
+                <li><span>0{{ count }}</span><div><h3><a href="{{ url | sanitize }}">{{ title | sanitize }}</a></h3><p>{{ standfirst | sanitize }}</p></div><a href="{{ url | sanitize }}" aria-label="Read {{ title | sanitize }}">↗</a></li>
             {{ /collection:docs }}
         </ol>
 
-        <p class="docs__label">COLLECTIONS · READ FROM STATAMIC</p>
+        <h2 class="docs__label">COLLECTIONS · READ FROM STATAMIC</h2>
         <ul class="docs__fields docs__fields--wide">
             {{ built_with:collections }}
                 {{ partial:partials/docs-row :code="handle" :text="summary" :note="entries_label" }}
             {{ /built_with:collections }}
         </ul>
 
-        <p class="docs__label">GLOBAL SETS · FIELD HANDLES ONLY</p>
+        <h2 class="docs__label">GLOBAL SETS · FIELD HANDLES ONLY</h2>
         <ul class="docs__fields docs__fields--wide">
             {{ built_with:globals }}
                 {{ partial:partials/docs-row :code="handle" :text="summary" :note="count_label" }}
             {{ /built_with:globals }}
         </ul>
 
-        <p class="docs__label">ROUTES ADDED BY THIS SITE'S OWN CODE</p>
+        <h2 class="docs__label">ROUTES ADDED BY THIS SITE'S OWN CODE</h2>
         <ul class="docs__fields docs__fields--wide">
             {{ built_with:routes }}
                 {{ partial:partials/docs-row :code="label" :text="handler" note="route" }}

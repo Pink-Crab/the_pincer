@@ -1,5 +1,5 @@
 title: Build notes
 route: /built-with/{slug}
-template: '@blueprint'
+template: built-with/topic
 sort_dir: asc
 sort_field: eyebrow

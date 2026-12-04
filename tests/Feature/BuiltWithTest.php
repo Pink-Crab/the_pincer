@@ -108,6 +108,12 @@ class BuiltWithTest extends TestCase
         $this->assertSame(1, preg_match('#<meta name="description" content="[^"]{60,200}">#', $this->get('/built-with')->getContent()));
     }
 
+    public function test_a_build_note_title_differs_from_the_pub_page_of_the_same_name(): void
+    {
+        $this->get('/menus')->assertOk()->assertSee('<title>Menus · The Pink Pincer</title>', false);
+        $this->get('/built-with/menus')->assertOk()->assertSee('<title>Menus · Build notes · The Pink Pincer</title>', false);
+    }
+
     public function test_the_blueprint_facade_and_the_page_agree_on_the_docs_blueprint(): void
     {
         $handles = Blueprint::in('collections/docs')->first()->fields()->all()->map->handle()->all();

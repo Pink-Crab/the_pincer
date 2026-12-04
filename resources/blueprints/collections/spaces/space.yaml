@@ -33,11 +33,7 @@ tabs:
               restrict: true
               show_filename: false
           -
-            handle: cta_heading
-            field: { type: text, display: 'Enquiry heading' }
-          -
-            handle: cta_text
-            field: { type: textarea, display: 'Enquiry text', rows: 2 }
+            import: enquiry_cta
   sidebar:
     display: Sidebar
     sections:

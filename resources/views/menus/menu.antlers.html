@@ -1,6 +1,6 @@
 {{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" back_url="/menus" back_label="All menus" }}
 <section class="menu-reading">
-    <div class="menu-reading__photo">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="menu" }}</div>
+    <div class="menu-reading__photo">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="menu" eager="true" }}</div>
     <div class="menu-reading__body">
         {{ menu_content }}
             {{ if type == 'text' }}{{ text }}{{ else }}{{ partial src="sets/{type}" }}{{ /if }}

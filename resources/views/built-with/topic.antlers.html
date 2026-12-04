@@ -4,7 +4,7 @@
     <section class="docs__body">
         {{ if described_collection }}
         {{ built_with:collection :handle="described_collection" }}
-            <p class="docs__label">ROUTE AND RECORD · READ FROM THE COLLECTION</p>
+            <h2 class="docs__label">ROUTE AND RECORD · READ FROM THE COLLECTION</h2>
             <dl>
                 <dt>COLLECTION</dt><dd><code>{{ handle | sanitize }}</code> · {{ entries }} published {{ if entries == 1 }}entry{{ else }}entries{{ /if }}</dd>
                 <dt>ROUTE</dt><dd>{{ if route }}<code>{{ route | sanitize }}</code>{{ else }}No public route of its own: its entries are shown inside other pages.{{ /if }}</dd>
@@ -12,18 +12,18 @@
                 <dt>PREVIEW</dt><dd>{{ if revisions }}Revisions are on: edits wait as a working copy until published.{{ else }}Live Preview shows unsaved edits; saving publishes them.{{ /if }}</dd>
             </dl>
             {{ if tree }}
-            <p class="docs__label">COLLECTION TREE</p>
+            <h2 class="docs__label">COLLECTION TREE</h2>
             <ul class="docs__tree">
                 {{ tree }}<li data-depth="{{ depth }}">{{ if url }}<a href="{{ url | sanitize }}">{{ title | sanitize }}</a>{{ else }}{{ title | sanitize }}{{ /if }}</li>{{ /tree }}
             </ul>
             {{ /if }}
             {{ blueprints }}
-            <p class="docs__label">FIELD HANDLES · BLUEPRINT <code>{{ handle | sanitize }}</code></p>
+            <h2 class="docs__label">FIELD HANDLES · BLUEPRINT <code>{{ handle | sanitize }}</code></h2>
             <ul class="docs__fields">
                 {{ fields }}{{ partial:partials/docs-row :code="handle" :text="label" :note="type" }}{{ /fields }}
             </ul>
             {{ if sets }}
-            <p class="docs__label">BARD SETS IN THIS BLUEPRINT</p>
+            <h2 class="docs__label">BARD SETS IN THIS BLUEPRINT</h2>
             <ul class="docs__fields">
                 {{ sets }}{{ partial:partials/docs-row :code="path" :text="summary" note="set" }}{{ /sets }}
             </ul>
@@ -33,14 +33,14 @@
         {{ /if }}
         {{ if asset_container }}
         {{ built_with:container :handle="asset_container" }}
-            <p class="docs__label">ASSET CONTAINER <code>{{ handle | sanitize }}</code> · FIELD HANDLES</p>
+            <h2 class="docs__label">ASSET CONTAINER <code>{{ handle | sanitize }}</code> · FIELD HANDLES</h2>
             <ul class="docs__fields">
                 {{ fields }}{{ partial:partials/docs-row :code="handle" :text="label" :note="type" }}{{ /fields }}
             </ul>
         {{ /built_with:container }}
         {{ /if }}
         {{ if show_form_routes }}
-        <p class="docs__label">PUBLIC FORM ROUTES</p>
+        <h2 class="docs__label">PUBLIC FORM ROUTES</h2>
         <ul class="docs__fields">
             {{ built_with:routes method="POST" }}{{ partial:partials/docs-row :code="label" :text="handler" note="route" }}{{ /built_with:routes }}
         </ul>

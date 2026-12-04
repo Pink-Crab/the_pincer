@@ -18,15 +18,7 @@ tabs:
               options: { menus: Menus, events: 'Events (what’s on)', spaces: Spaces, people: People, changes: 'What we changed' }
               validate: [required]
           -
-            handle: strip_image
-            field:
-              type: assets
-              display: 'Photo strip'
-              container: pub_images
-              max_files: 1
-              mode: grid
-              restrict: true
-              show_filename: false
+            import: strip_image
           -
             handle: list_heading
             field: { type: text, display: 'List heading', instructions: 'E.g. "Coming up".' }

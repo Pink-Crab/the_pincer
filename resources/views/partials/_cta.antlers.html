@@ -2,7 +2,7 @@
 <section class="cta">
     <div class="cta__copy">
         {{ if eyebrow }}<p class="eyebrow">{{ eyebrow | sanitize }}</p>{{ /if }}
-        <h2>{{ heading | sanitize }}</h2>
+        {{ if heading }}<h2>{{ heading | sanitize }}</h2>{{ /if }}
         {{ if text }}<p>{{ text | sanitize }}</p>{{ /if }}
     </div>
     <a class="button" href="{{ pub_details:enquire_link }}{{ qs }}">Make an enquiry <span aria-hidden="true">↗</span></a>

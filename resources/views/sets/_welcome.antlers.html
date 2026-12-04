@@ -1,7 +1,7 @@
 <section class="welcome">
     <div>
-        <p class="eyebrow">{{ eyebrow | sanitize }}</p>
+        {{ if eyebrow }}<p class="eyebrow">{{ eyebrow | sanitize }}</p>{{ /if }}
         <h2>{{ heading | sanitize }}</h2>
     </div>
-    <p class="welcome__text">{{ text | sanitize }}</p>
+    {{ if text }}<p class="welcome__text">{{ text | sanitize }}</p>{{ /if }}
 </section>

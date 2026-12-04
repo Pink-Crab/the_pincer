@@ -1,5 +1,5 @@
 {{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" }}
-{{ if strip_image }}<div class="strip">{{ partial:partials/picture :photo="strip_image:url" :alt="strip_image:alt" preset="strip" }}</div>{{ /if }}
+{{ if strip_image }}<div class="strip">{{ partial:partials/picture :photo="strip_image:url" :alt="strip_image:alt" preset="strip" eager="true" }}</div>{{ /if }}
 {{ if content }}
     <section class="prose">
         {{ content }}

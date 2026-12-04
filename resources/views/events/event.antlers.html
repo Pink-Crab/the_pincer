@@ -2,7 +2,7 @@
 <p class="intro__when">
     {{ events:next :entry="id" }}{{ partial:partials/when }}{{ if no_results }}{{ starts_at | format('D j M Y') }} · {{ starts_at | pub_time }}{{ /if }}{{ /events:next }}{{ if room }} · {{ room:title | sanitize }}{{ /if }}{{ if recurrence_note }} · {{ recurrence_note | sanitize }}{{ /if }}
 </p>
-<div class="strip">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="strip" }}</div>
+<div class="strip">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="strip" eager="true" }}</div>
 <section class="prose">
     {{ if practical_heading }}<h2>{{ practical_heading | sanitize }}</h2>{{ /if }}
     {{ practical_details }}
