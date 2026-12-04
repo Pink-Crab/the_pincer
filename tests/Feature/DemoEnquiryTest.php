@@ -133,6 +133,16 @@ class DemoEnquiryTest extends TestCase
             ->post('/demo-enquiry', $this->validData());
         Mail::assertNothingSent();
         $response->assertSessionHasErrors('turnstile');
+
+        $this->withViewErrors(['turnstile' => 'The security check could not be verified. Please complete it again.']);
+        $html = view('partials.demo-enquiry-form', [
+            'nonce' => $this->nonce,
+            'types' => LocalEnquiry::types(),
+            'prefill' => null,
+            'siteKey' => 'test-turnstile-site-key',
+        ])->render();
+        $this->assertStringContainsString('id="enquiry-turnstile-error"', $html);
+        $this->assertStringContainsString('aria-describedby="enquiry-turnstile-status enquiry-turnstile-error"', $html);
     }
 
     public function test_a_turnstile_token_cannot_be_replayed(): void

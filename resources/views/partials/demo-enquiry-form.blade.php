@@ -8,7 +8,6 @@
         <div class="enquiry__errors" role="alert">
             <p>Please check the fields below.</p>
             @if ($errors->has('form')) <p>{{ $errors->first('form') }}</p> @endif
-            @if ($errors->has('turnstile')) <p>{{ $errors->first('turnstile') }}</p> @endif
         </div>
     @endif
     <form class="enquiry-form" method="post" action="{{ route('pincer.demo-enquiry') }}">
@@ -29,8 +28,9 @@
             :min="now()->toDateString()" :value="old('preferred_date')" />
         <x-enquiry-field name="message" id="enquiry-message" label="Your message" kind="textarea" required
             :minlength="10" :maxlength="2000" :value="old('message')" />
-        <div class="enquiry-form__turnstile">
+        <div class="enquiry-form__turnstile" role="group" aria-label="Security check" aria-describedby="enquiry-turnstile-status{{ $errors->has('turnstile') ? ' enquiry-turnstile-error' : '' }}">
             <div id="enquiry-turnstile" data-sitekey="{{ $siteKey }}"></div>
+            @if ($errors->has('turnstile')) <p id="enquiry-turnstile-error" class="enquiry-form__error" role="alert">{{ $errors->first('turnstile') }}</p> @endif
             <p id="enquiry-turnstile-status" role="status" aria-live="polite">Complete the security check before sending.</p>
         </div>
         <p class="enquiry-form__disclaimer">This local demo test is addressed to PinkCrab, not a pub.</p>
