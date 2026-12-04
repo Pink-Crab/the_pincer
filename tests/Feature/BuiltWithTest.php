@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Support\BuiltWith;
+use Mockery;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Collection;
+use Statamic\Facades\Entry;
 use Tests\TestCase;
 
 /** /built-with/ is read from Statamic's own registry, not from copied lists, and leaves sensitive things out. */
@@ -17,7 +19,8 @@ class BuiltWithTest extends TestCase
         foreach (Collection::all() as $collection) {
             $this->assertStringContainsString('<code>'.$collection->handle().'</code>', $html, $collection->handle());
             if ($route = $collection->route('default')) {
-                $this->assertStringContainsString(e($route), $html, $route);
+                $shown = str_replace('{mount}', rtrim((string) $collection->uri('default'), '/'), $route);
+                $this->assertStringContainsString(e($shown), $html, $route);
             }
         }
     }
@@ -47,6 +50,56 @@ class BuiltWithTest extends TestCase
             ->assertOk()
             ->assertSee('COLLECTION TREE', false)
             ->assertSee('The Snug', false);
+    }
+
+    public function test_mounted_collections_show_their_page_path_and_link_back_to_it(): void
+    {
+        $this->get('/built-with/events')->assertOk()->assertSee('<code>/whats-on/{slug}</code>', false);
+        $this->get('/built-with/events')->assertSee('<a href="/built-with"><span aria-hidden="true">←</span> Build notes</a>', false);
+    }
+
+    public function test_the_tree_is_built_from_one_query_without_a_lookup_per_branch(): void
+    {
+        $branchIds = ['bdf4a842-08d6-4362-9b04-53438359bc1b', '086a4678-2684-46fb-a0d2-cb382427c21b'];
+        $original = Entry::getFacadeRoot();
+        $spy = Mockery::mock($original)->makePartial();
+        $spy->shouldReceive('find')->with(Mockery::on(fn ($id) => in_array($id, $branchIds, true)))->never();
+        $spy->shouldReceive('find')->passthru();
+        Entry::swap($spy);
+
+        try {
+            $spaces = app(BuiltWith::class)->collection('spaces');
+        } finally {
+            Entry::swap($original);
+        }
+
+        $this->assertSame(
+            [['depth' => 0, 'title' => 'The Dining Room', 'url' => '/spaces/the-dining-room'], ['depth' => 0, 'title' => 'The Snug', 'url' => '/spaces/the-snug']],
+            $spaces['tree'],
+        );
+    }
+
+    public function test_the_tree_stays_live_and_leaves_out_unpublished_entries(): void
+    {
+        $tree = base_path('content/trees/collections/spaces.yaml');
+        $treeBytes = file_get_contents($tree);
+        $snug = Entry::find('086a4678-2684-46fb-a0d2-cb382427c21b');
+        $snugBytes = file_get_contents($snug->path());
+
+        try {
+            $snug->published(false)->save();
+            Entry::make()->collection('spaces')->slug('pin898-cellar')->published(true)
+                ->data(['title' => 'The Cellar', 'capacity_seated' => 8, 'summary' => 'A test room.'])->save();
+
+            $titles = array_column(app(BuiltWith::class)->collection('spaces')['tree'], 'title');
+            $this->assertContains('The Cellar', $titles);
+            $this->assertNotContains('The Snug', $titles);
+        } finally {
+            Entry::query()->where('collection', 'spaces')->where('slug', 'pin898-cellar')->get()->each->delete();
+            $snug->published(true)->save();
+            file_put_contents($snug->path(), $snugBytes);
+            file_put_contents($tree, $treeBytes);
+        }
     }
 
     public function test_a_topic_uses_the_collection_named_in_its_entry_not_the_entry_own_collection(): void

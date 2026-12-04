@@ -3,9 +3,16 @@
 namespace App\Support;
 
 use Illuminate\Http\Request;
+use Statamic\Facades\Entry;
+use Statamic\Facades\GlobalSet;
 
 final class LocalEnquiry
 {
+    /** Enquiry types that are not a room. Rooms come from the spaces collection, so an edited room shows up here. */
+    private const GENERAL = ['general' => 'General enquiry'];
+
+    private const EVENT = ['event' => 'An event'];
+
     public static function available(Request $request): bool
     {
         if (! config('pincer.local_enquiry_enabled') || ! app()->environment(['local', 'testing'])) {
@@ -18,5 +25,49 @@ final class LocalEnquiry
         }
 
         return collect($hosts)->every(fn ($host) => in_array($host, ['127.0.0.1', 'localhost'], true));
+    }
+
+    /**
+     * Every value the form offers and the server accepts, with its label: general, one per published space (its
+     * slug and title, in the collection's order), then event.
+     *
+     * @return array<string, string>
+     */
+    public static function types(): array
+    {
+        $rooms = Entry::query()->where('collection', 'spaces')->where('published', true)->orderBy('order')->get()
+            ->mapWithKeys(fn ($space) => [$space->slug() => (string) $space->get('title')])
+            ->all();
+
+        return self::GENERAL + $rooms + self::EVENT;
+    }
+
+    /**
+     * The option to preselect: the room named in ?room= when it is one of the types, else event or general.
+     *
+     * @param  array<string, string>  $types
+     */
+    public static function prefill(Request $request, array $types): string
+    {
+        $room = $request->query('room');
+        if (is_string($room) && isset($types[$room]) && ! isset(self::GENERAL[$room]) && ! isset(self::EVENT[$room])) {
+            return $room;
+        }
+
+        return (string) array_key_first($request->has('event') ? self::EVENT : self::GENERAL);
+    }
+
+    /** The business inbox, read from the PinkCrab details global so it is typed in one place. */
+    public static function recipient(): ?string
+    {
+        return GlobalSet::findByHandle('pinkcrab_details')?->inDefaultSite()?->get('email') ?: null;
+    }
+
+    /** The enquiry page, from the pub details global's enquire_link, so the page can be renamed in one place. */
+    public static function pageUrl(): ?string
+    {
+        $link = (string) GlobalSet::findByHandle('pub_details')?->inDefaultSite()?->get('enquire_link');
+
+        return str_starts_with($link, 'entry::') ? Entry::find(substr($link, strlen('entry::')))?->url() : null;
     }
 }

@@ -106,7 +106,7 @@ class BuiltWith
     {
         $entries = Entry::query()->where('collection', $collection->handle())->where('published', true)->get();
         $sample = $entries->first(fn ($e) => $e->url() !== null);
-        $route = $collection->route(Site::default()->handle());
+        $route = $this->route($collection);
 
         return [
             'handle' => $collection->handle(),
@@ -123,7 +123,7 @@ class BuiltWith
                 'url' => $sample->url(),
                 'file' => $this->relative($sample->path()),
             ] : null,
-            'tree' => $collection->hasStructure() ? $this->tree($collection) : [],
+            'tree' => $collection->hasStructure() ? $this->tree($collection, $entries->keyBy(fn ($e) => $e->id())->all()) : [],
             'blueprints' => $collection->entryBlueprints()
                 ->map(fn (Blueprint $b) => [
                     'handle' => $b->handle(),
@@ -136,15 +136,29 @@ class BuiltWith
         ];
     }
 
-    /** @return array<int, array<string, mixed>> */
-    private function tree(EntryCollection $collection): array
+    /** The collection's route; a collection mounted on a page shows that page's path in place of {mount}. */
+    private function route(EntryCollection $collection): ?string
+    {
+        $route = $collection->route(Site::default()->handle());
+        if (! $route) {
+            return null;
+        }
+
+        return str_replace('{mount}', rtrim((string) $collection->uri(Site::default()->handle()), '/'), $route);
+    }
+
+    /**
+     * @param  array<string, mixed>  $published  The collection's published entries by id, loaded once by the caller.
+     * @return array<int, array<string, mixed>>
+     */
+    private function tree(EntryCollection $collection, array $published): array
     {
         $tree = $collection->structure()?->in(Site::default()->handle())?->tree() ?? [];
         $rows = [];
-        $walk = function (array $branches, int $depth) use (&$walk, &$rows) {
+        $walk = function (array $branches, int $depth) use (&$walk, &$rows, $published) {
             foreach ($branches as $branch) {
-                $entry = isset($branch['entry']) ? Entry::find($branch['entry']) : null;
-                if ($entry && $entry->published()) {
+                $entry = $published[$branch['entry'] ?? ''] ?? null;
+                if ($entry) {
                     $rows[] = ['depth' => $depth, 'title' => (string) $entry->get('title'), 'url' => $entry->url()];
                 }
                 $walk($branch['children'] ?? [], $depth + 1);

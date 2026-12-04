@@ -18,7 +18,7 @@
             <input id="enquiry-website" type="text" name="website" tabindex="-1" autocomplete="off">
         </div>
         <x-enquiry-field name="enquiry_type" id="enquiry-type" label="What is your enquiry about?" kind="select" required
-            :options="['general' => 'General enquiry', 'dining-room' => 'The Dining Room', 'snug' => 'The Snug', 'event' => 'An event']"
+            :options="$types"
             :value="old('enquiry_type', $prefill)" />
         <x-enquiry-field name="name" id="enquiry-name" label="Your name" required
             autocomplete="name" :maxlength="100" :value="old('name')" />

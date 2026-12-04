@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Statamic\Facades\Collection;
 use Statamic\Facades\Entry;
 use Tests\TestCase;
 
@@ -90,5 +91,32 @@ class PageShellsTest extends TestCase
     public function test_an_unknown_page_is_a_404(): void
     {
         $this->get('/no-such-page')->assertNotFound();
+    }
+
+    public function test_build_notes_fill_the_layout_header_area_instead_of_hiding_the_pub_navigation(): void
+    {
+        foreach (['/built-with', '/built-with/menus'] as $uri) {
+            $html = $this->get($uri)->assertOk()->getContent();
+            $this->assertStringContainsString('<header class="docs-masthead">', $html, $uri);
+            $this->assertStringNotContainsString('class="site-nav"', $html, $uri);
+            $this->assertLessThan(strpos($html, '<main'), strpos($html, 'docs-masthead'), 'the masthead is the page header');
+        }
+
+        $this->get('/built-with')->assertSee('<header class="docs-masthead"><span>PINKCRAB / BUILD NOTES</span><a href="/">', false);
+        $this->get('/menus')->assertSee('<header class="site-nav"', false)->assertDontSee('docs-masthead', false);
+    }
+
+    public function test_own_page_links_come_from_the_parent_page_and_the_home_page(): void
+    {
+        $this->get('/whats-on/thursday-quiz')->assertSee('<a class="text-link" href="/whats-on">', false);
+        $this->get('/menus/drinks')->assertSee('<a class="text-link" href="/menus">', false);
+        $this->get('/spaces/the-snug')->assertSee('<a class="text-link" href="/spaces">', false);
+        $this->get('/no-such-page')->assertSee('<a class="text-link" href="/">', false);
+        $this->get('/about')->assertSee('<a class="wordmark" href="/">', false);
+
+        foreach (['events' => 'whats-on', 'menus' => 'menus', 'spaces' => 'spaces', 'docs' => 'built-with'] as $collection => $page) {
+            $this->assertSame('/'.$page, Entry::query()->where('collection', 'pages')->where('slug', $page)->first()->url());
+            $this->assertSame('{mount}/{slug}', Collection::findByHandle($collection)->route('default'));
+        }
     }
 }

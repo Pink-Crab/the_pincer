@@ -1,4 +1,4 @@
-{{ partial:partials/intro eyebrow="Our spaces / up to {capacity_seated} seated" :heading="title" :standfirst="summary" back_url="/spaces" back_label="All spaces" }}
+{{ partial:partials/intro eyebrow="Our spaces / up to {capacity_seated} seated" :heading="title" :standfirst="summary" back_url="{mount_url:spaces}" back_label="All spaces" }}
 <div class="strip">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="strip" eager="true" }}</div>
 <section class="prose room-details">
     {{ if access_notes }}

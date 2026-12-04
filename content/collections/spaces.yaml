@@ -1,5 +1,6 @@
 title: Spaces
-route: '/spaces/{slug}'
+route: '{mount}/{slug}'
+mount: 2be50722-c4ea-49e1-a558-993d2e7d6847
 template: '@blueprint'
 structure:
   root: false

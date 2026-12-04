@@ -1,5 +1,6 @@
 title: Build notes
-route: /built-with/{slug}
+route: '{mount}/{slug}'
+mount: e90bd653-bcab-43f9-bd63-6e03a8970963
 template: built-with/topic
 sort_dir: asc
 sort_field: eyebrow

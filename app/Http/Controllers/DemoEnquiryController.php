@@ -29,7 +29,7 @@ class DemoEnquiryController extends Controller
         abort_if($request->filled('website'), 422);
 
         $data = $request->validate([
-            'enquiry_type' => ['required', Rule::in(['general', 'dining-room', 'snug', 'event'])],
+            'enquiry_type' => ['required', Rule::in(array_keys(LocalEnquiry::types()))],
             'name' => ['required', 'string', 'max:100', 'not_regex:/[\r\n]/'],
             'email' => ['required', 'email:rfc', 'max:254'],
             'preferred_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
@@ -50,7 +50,7 @@ class DemoEnquiryController extends Controller
         $reference = (string) Str::ulid();
 
         try {
-            Mail::to(config('pincer.enquiry_to'))->send(new DemoEnquiryMail($data, $reference));
+            Mail::to(LocalEnquiry::recipient())->send(new DemoEnquiryMail($data, $reference));
         } catch (Throwable $exception) {
             Cache::forget($claim);
             Log::error('Pincer demo enquiry delivery failed', ['exception' => get_class($exception)]);
@@ -61,6 +61,6 @@ class DemoEnquiryController extends Controller
 
         $request->session()->forget('pincer_enquiry_nonce');
 
-        return redirect('/enquire')->with('enquiry_sent', $reference);
+        return redirect()->to(LocalEnquiry::pageUrl() ?? url()->previous())->with('enquiry_sent', $reference);
     }
 }

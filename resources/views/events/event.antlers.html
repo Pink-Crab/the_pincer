@@ -1,4 +1,4 @@
-{{ partial:partials/intro :eyebrow="eyebrow" :heading="title" back_url="/whats-on" back_label="Back to what’s on" }}
+{{ partial:partials/intro :eyebrow="eyebrow" :heading="title" back_url="{mount_url:events}" back_label="Back to what’s on" }}
 <p class="intro__when">
     {{ events:next :entry="id" }}{{ partial:partials/when }}{{ if no_results }}{{ starts_at | format('D j M Y') }} · {{ starts_at | pub_time }}{{ /if }}{{ /events:next }}{{ if room }} · {{ room:title | sanitize }}{{ /if }}{{ if recurrence_note }} · {{ recurrence_note | sanitize }}{{ /if }}
 </p>

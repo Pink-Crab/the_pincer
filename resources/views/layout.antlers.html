@@ -8,7 +8,7 @@
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
-        {{ partial:partials/nav }}
+        {{ yield:header }}{{ partial:partials/nav }}{{ /yield:header }}
         <main id="main">
             {{ template_content }}
         </main>

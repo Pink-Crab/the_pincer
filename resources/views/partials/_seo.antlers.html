@@ -1,4 +1,4 @@
-<title>{{ if url == "/" }}{{ pub_details:pub_name | sanitize }} | Statamic demo by MultiVac{{ elseif url | starts_with('/built-with/') }}{{ title | sanitize }} · Build notes · {{ pub_details:pub_name | sanitize }}{{ else }}{{ title | sanitize }} · {{ pub_details:pub_name | sanitize }}{{ /if }}</title>
+<title>{{ if url == homepage }}{{ pub_details:pub_name | sanitize }} | Statamic demo by MultiVac{{ elseif collection:handle == 'docs' }}{{ title | sanitize }} · Build notes · {{ pub_details:pub_name | sanitize }}{{ else }}{{ title | sanitize }} · {{ pub_details:pub_name | sanitize }}{{ /if }}</title>
 <meta name="description" content="{{ (meta_description ?? standfirst ?? summary ?? pub_details:fiction_notice) | sanitize }}">
 {{ if config:pincer:noindex }}<meta name="robots" content="noindex, nofollow">{{ /if }}
 <link rel="canonical" href="{{ permalink }}">
