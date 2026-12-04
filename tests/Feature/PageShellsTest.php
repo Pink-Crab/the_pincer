@@ -16,6 +16,7 @@ class PageShellsTest extends TestCase
         return collect([
             '/', '/menus', '/menus/main-menu', '/menus/sunday-lunch', '/menus/drinks',
             '/whats-on', '/whats-on/thursday-quiz', '/whats-on/acoustic-friday', '/whats-on/sunday-folk-session',
+            '/whats-on/glynn-quelch-q-and-a',
             '/spaces', '/spaces/the-dining-room', '/spaces/the-snug',
             '/people', '/about', '/enquire', '/what-we-changed', '/built-with',
         ])->mapWithKeys(fn ($uri) => [$uri => [$uri]])->all();

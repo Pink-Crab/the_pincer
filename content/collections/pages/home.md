@@ -36,16 +36,14 @@ sections:
 - id: 69824511-4731-4c26-9474-63ebe26567eb
   type: feature
   enabled: true
-  heading: The Thursday Quiz
-  event:
-  - 452c581d-a3fe-49b3-825b-cab98b247830
-  text: Bring your cleverest mates, or just the ones who buy a round. Teams of up to six.
-  link_label: See what’s on
-  link: entry::fc0ec227-f814-4f6c-b5ce-fb3e1dc1680a
+  heading: A night on how this site was made.
+  text: A made-up talk night with Glynn Quelch of PinkCrab, on a fictional date. It follows how the in-a-box assistant planned and built this site, and what it does for a real pub after launch. Nothing to book.
+  link_label: See the talk listing
+  link: entry::584d920f-06c2-46ac-8f08-e9ab54d0f961
   image_side: left
   tone: ink
   image:
-  - quiz-night-table.jpg
+  - the-snug-fireside.jpg
 - id: 856a9481-e48b-4054-8b4e-5b1130b6cc9c
   type: feature
   enabled: true

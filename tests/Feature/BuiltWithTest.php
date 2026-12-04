@@ -151,10 +151,24 @@ class BuiltWithTest extends TestCase
             ->assertOk()
             ->assertSee('<title>Built with Statamic · The Pink Pincer</title>', false)
             ->assertSee('planned and built by MultiVac', false)
-            ->assertSee('What was actually done here', false)
-            ->assertSee('not yet done for this demo', false)
-            ->assertSee('no recorded backup, so no backup of this demo has been taken and none is promised', false)
+            ->assertSee('What MultiVac did on this site', false)
+            ->assertSee('What the box does for a real site', false)
+            ->assertSeeInOrder([
+                'MultiVac edited the Pincer’s pages and entries through the CMS, wrote the made-up talk listing as an event entry and tested the pages on the dev box',
+                'Its dev site has a backup too.',
+                'The box backs a dev site up whenever the owner asks, and can do it automatically every night and after a big change.',
+                'made-up talk night in the pub diary',
+            ], false)
+            ->assertDontSee('Nothing after the build has happened', false)
+            ->assertDontSee('Q&amp;A in the control panel', false)
+            ->assertDontSee('some didn’t', false)
+            ->assertSee('Before an rsync or SFTP deploy to production, it backs up the files the deploy will change', false)
+            ->assertSee('If that backup fails, nothing goes out unless the owner says so.', false)
+            ->assertSee('A git deploy copies nothing first', false)
+            ->assertDontSee('None of that has been done for the Pincer', false)
+            ->assertDontSee('A backup of the live site is taken before each production deploy', false)
             ->assertDontSee('daily backup', false)
+            ->assertDontSee('Turnstile', false)
             ->assertSee('href="https://in-a-box.online"', false)
             ->assertSee('href="https://pinkcrab.co.uk"', false);
 
