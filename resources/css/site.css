@@ -10,6 +10,7 @@
     --sand: #eedcd0;
     --blush: #efb3c2;
     --muted: #62534a;
+    --muted-on-blush: #4a3b33;
     --rule: #d7c8b8;
     --rule-strong: #b4a395;
     --rule-dark: #66554f;
@@ -247,7 +248,7 @@ h3 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
 .cta { display: grid; gap: 1.1rem; justify-items: start; padding: var(--section-y) var(--gutter); background: var(--blush); }
 .cta__copy { display: grid; gap: 0.6rem; max-width: 46rem; }
 .cta h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); }
-.cta__copy > p:not(.eyebrow) { color: var(--muted); }
+.cta__copy > p:not(.eyebrow) { color: var(--muted-on-blush); }
 @media (min-width: 64rem) { .cta { grid-template-columns: 1fr auto; align-items: center; } }
 
 /* Prose pages, rooms, people, changes */

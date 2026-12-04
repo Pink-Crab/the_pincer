@@ -9,8 +9,8 @@
 {{ if show_enquiry_form }}
     <section class="enquiry">
         <aside class="notice">
-            <p class="eyebrow">Fictional demo by PinkCrab</p>
-            <p>This isn’t a real pub and this form cannot make a booking. Live demo submissions will go to PinkCrab, marked as demo enquiries.</p>
+            <p class="eyebrow">{{ pub_details:enquiry_notice_heading | sanitize }}</p>
+            <p>{{ pub_details:enquiry_notice | sanitize }}</p>
         </aside>
     </section>
 {{ /if }}

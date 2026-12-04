@@ -7,7 +7,7 @@ allow_moving: true
 create_folders: false
 source_preset: null
 warm_presets: null
-validation:
+validate:
   - image
   - 'mimes:jpg,jpeg,png,webp'
   - 'max:8192'

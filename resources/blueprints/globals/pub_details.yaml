@@ -37,3 +37,9 @@ tabs:
           -
             handle: fiction_notice
             field: { type: textarea, display: 'Fiction notice (every page)', validate: [required] }
+          -
+            handle: enquiry_notice_heading
+            field: { type: text, display: 'Enquiry page notice heading' }
+          -
+            handle: enquiry_notice
+            field: { type: textarea, display: 'Enquiry page notice' }
