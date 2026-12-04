@@ -3,7 +3,6 @@ id: e90bd653-bcab-43f9-bd63-6e03a8970963
 title: 'Built with Statamic'
 blueprint: page
 template: built-with/index
-eyebrow: 'How this demo was made'
 standfirst: 'A fictional pub, a real Statamic site, and the assistant that planned and built it.'
 meta_description: 'A Statamic example site: a fictional pub planned and built by MultiVac, the AI assistant in the in-a-box.online box, with its real collections, blueprints and Bard sets explained.'
 content:

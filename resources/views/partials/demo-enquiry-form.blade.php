@@ -29,6 +29,6 @@
         <x-enquiry-field name="message" id="enquiry-message" label="Your message" kind="textarea" required
             :minlength="10" :maxlength="2000" :value="old('message')" />
         <p class="enquiry-form__disclaimer">This local demo test is addressed to PinkCrab, not a pub.</p>
-        <button class="button" type="submit">Send demo enquiry <span aria-hidden="true">↗</span></button>
+        <button class="button" type="submit">Send demo enquiry</button>
     </form>
 </div>

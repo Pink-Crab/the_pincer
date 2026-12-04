@@ -23,9 +23,6 @@ tabs:
                       icon: image
                       fields:
                         -
-                          handle: eyebrow
-                          field: { type: text, display: Eyebrow }
-                        -
                           handle: heading
                           field: { type: text, display: 'Heading (use a slash for the line break)', validate: [required] }
                         -
@@ -54,9 +51,6 @@ tabs:
                       icon: text
                       fields:
                         -
-                          handle: eyebrow
-                          field: { type: text, display: Eyebrow }
-                        -
                           handle: heading
                           field: { type: text, display: Heading, validate: [required] }
                         -
@@ -66,9 +60,6 @@ tabs:
                       display: 'Editorial feature (split)'
                       icon: layout
                       fields:
-                        -
-                          handle: eyebrow
-                          field: { type: text, display: Eyebrow }
                         -
                           handle: heading
                           field: { type: text, display: Heading, validate: [required] }
@@ -96,9 +87,6 @@ tabs:
                       display: 'Enquiry call to action'
                       icon: mail
                       fields:
-                        -
-                          handle: eyebrow
-                          field: { type: text, display: Eyebrow }
                         -
                           handle: heading
                           field: { type: text, display: Heading, validate: [required] }

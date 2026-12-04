@@ -3,7 +3,7 @@ id: f9c84921-74f9-4727-8449-7da3e92edb87
 title: Drinks
 blueprint: menu
 summary: Local ales, wines and things without alcohol
-eyebrow: Menus / At the bar
+served: 'Served at the bar'
 standfirst: Local ales, a short wine list and plenty without alcohol.
 image:
 - quiz-night-table.jpg

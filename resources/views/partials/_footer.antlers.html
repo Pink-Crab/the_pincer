@@ -2,16 +2,16 @@
     <div class="site-footer__grid">
         <div>
             <p class="site-footer__name">{{ pub_details:pub_name | sanitize }}</p>
-            <p class="eyebrow eyebrow--on-dark">{{ pub_details:region_line | sanitize }}</p>
+            <p>{{ pub_details:region_line | sanitize }}</p>
         </div>
         <div>
-            <p class="eyebrow eyebrow--on-dark">Pub hours</p>
+            <p class="site-footer__label">Pub hours</p>
             <p>{{ pub_details:hours | sanitize }}</p>
         </div>
         <nav aria-label="Further reading">
             <ul class="site-footer__links">
                 {{ nav:footer max_depth="1" select="title|url" }}
-                    <li><a href="{{ url }}">{{ title | sanitize }} <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="{{ url }}">{{ title | sanitize }}</a></li>
                 {{ /nav:footer }}
             </ul>
         </nav>

@@ -3,7 +3,6 @@ id: b59abf9c-1a44-40bf-9759-ac1257f8354d
 title: Acoustic Friday
 blueprint: event
 source_id: null
-eyebrow: Pub diary / Live music
 summary: An unplugged set in the public bar.
 starts_at: 2026-12-11 20:00
 repeats: none

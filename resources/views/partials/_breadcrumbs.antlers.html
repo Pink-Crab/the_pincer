@@ -1,0 +1,10 @@
+{{# The trail to this page, built by Statamic from its address: each step is the real entry at that path (the pages tree and the collection mount pages). Not shown on the home page. #}}
+{{ if url != homepage }}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+        {{ nav:breadcrumbs }}
+            <li><a href="{{ url }}"{{ if is_current }} aria-current="page"{{ /if }}>{{ if first }}Home{{ else }}{{ title | sanitize }}{{ /if }}</a></li>
+        {{ /nav:breadcrumbs }}
+    </ol>
+</nav>
+{{ /if }}

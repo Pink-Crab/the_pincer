@@ -1,8 +1,5 @@
 title: 'Page introduction'
 fields:
   -
-    handle: eyebrow
-    field: { type: text, display: Eyebrow, instructions: 'Small capitals line above the heading, e.g. "THE PINK PINCER / FOOD & DRINK".', validate: ['max:80'] }
-  -
     handle: standfirst
     field: { type: textarea, display: Standfirst, rows: 2, validate: ['max:300'] }

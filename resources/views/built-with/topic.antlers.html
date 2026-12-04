@@ -1,6 +1,6 @@
-{{ section:header }}{{ partial:partials/docs-masthead back_url="{mount_url:docs}" back_label="Build notes" }}{{ /section:header }}
+{{ section:header }}{{ partial:partials/docs-masthead }}{{ /section:header }}
 <div class="docs">
-    {{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" }}
+    {{ partial:partials/intro :heading="title" :standfirst="standfirst" }}
     <section class="docs__body">
         {{ if described_collection }}
         {{ built_with:collection :handle="described_collection" }}

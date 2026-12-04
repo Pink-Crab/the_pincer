@@ -52,10 +52,10 @@ class BuiltWithTest extends TestCase
             ->assertSee('The Snug', false);
     }
 
-    public function test_mounted_collections_show_their_page_path_and_link_back_to_it(): void
+    public function test_mounted_collections_show_their_page_path_and_link_up_to_it(): void
     {
         $this->get('/built-with/events')->assertOk()->assertSee('<code>/whats-on/{slug}</code>', false);
-        $this->get('/built-with/events')->assertSee('<a href="/built-with"><span aria-hidden="true">←</span> Build notes</a>', false);
+        $this->get('/built-with/events')->assertSee('<li><a href="/built-with">Built with Statamic</a></li>', false);
     }
 
     public function test_the_tree_is_built_from_one_query_without_a_lookup_per_branch(): void

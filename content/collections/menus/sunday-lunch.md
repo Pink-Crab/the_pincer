@@ -3,7 +3,7 @@ id: f02a8094-72b0-4574-8e13-3d9b8ac9495a
 title: Sunday lunch
 blueprint: menu
 summary: Roasts and all the good bits · Sun, 12–4pm
-eyebrow: Menus / Served Sundays, 12–4pm
+served: 'Served Sundays, 12–4pm'
 standfirst: Proper roasts, plenty of gravy and no rush to leave.
 image:
 - sunday-roast-plate.jpg
