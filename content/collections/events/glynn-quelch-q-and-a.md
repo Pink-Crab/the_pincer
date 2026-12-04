@@ -99,7 +99,7 @@ practical_details:
     content:
       -
         type: text
-        text: 'The Pincer has never left the dev box. There is no host, no backup, no mailing list and no calendar behind it, because it’s a demo. The '
+        text: 'The Pincer has never left the dev box. There is no host, no mailing list and no calendar behind it, because it’s a demo. Its only backup is one copy of the dev site, taken by hand. The '
       -
         type: text
         marks:

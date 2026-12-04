@@ -157,7 +157,8 @@ class BuiltWithTest extends TestCase
                 'Some of that list happened on the Pincer and some didn’t.',
                 'MultiVac edited its pages and entries through the CMS, changed the Q&amp;A in the control panel and tested the pages on the dev box',
                 'Nothing after the build has happened.',
-                'The Pincer has no host, so nobody has deployed it, backed it up or looked after a live copy.',
+                'The Pincer has no host, so nobody has deployed it, backed up a live copy or looked after one.',
+                'Its dev site has one backup, taken by hand on 4 December 2026, and isn’t backed up on a schedule.',
                 'There’s no search tracking, mailing list, marketing, analytics or calendar',
             ], false)
             ->assertSee('Before an rsync or SFTP deploy to production, it backs up the files the deploy will change', false)

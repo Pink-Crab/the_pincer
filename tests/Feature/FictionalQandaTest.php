@@ -41,6 +41,8 @@ class FictionalQandaTest extends TestCase
             ->assertSee('isn’t bookable', false)
             ->assertSee('Before an rsync or SFTP deploy to production it backs up what’s about to change', false)
             ->assertDontSee('back the live site up before each deploy', false)
+            ->assertSee('Its only backup is one copy of the dev site, taken by hand.', false)
+            ->assertDontSee('no host, no backup,', false)
             ->assertSee('href="/built-with"', false)
             ->assertDontSee('Book now', false)
             ->assertDontSee('Buy tickets', false);
