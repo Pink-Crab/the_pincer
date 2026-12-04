@@ -85,7 +85,7 @@ practical_details:
     content:
       -
         type: text
-        text: 'Carry on past the build. It can deploy to the pub’s host after a dry run and back the live site up before each deploy. It can run search and AI search checks over time, and draft emails and social posts. Nothing goes live and no email goes out until the owner says yes.'
+        text: 'Carry on past the build. It can deploy to the pub’s host after a dry run. Before an rsync or SFTP deploy to production it backs up what’s about to change, and if that backup fails nothing goes out unless the owner says so. It can run search and AI search checks over time, and draft emails and social posts. Nothing goes live and no email goes out until the owner says yes.'
   -
     type: heading
     attrs:

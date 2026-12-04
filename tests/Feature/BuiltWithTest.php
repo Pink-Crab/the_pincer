@@ -153,7 +153,18 @@ class BuiltWithTest extends TestCase
             ->assertSee('planned and built by MultiVac', false)
             ->assertSee('What MultiVac did on this site', false)
             ->assertSee('What the box does for a real site', false)
-            ->assertSee('None of that has been done for the Pincer. It has no host, no backups, no mailing list, no analytics and no calendar', false)
+            ->assertSeeInOrder([
+                'Some of that list happened on the Pincer and some didn’t.',
+                'MultiVac edited its pages and entries through the CMS, changed the Q&amp;A in the control panel and tested the pages on the dev box',
+                'Nothing after the build has happened.',
+                'The Pincer has no host, so nobody has deployed it, backed it up or looked after a live copy.',
+                'There’s no search tracking, mailing list, marketing, analytics or calendar',
+            ], false)
+            ->assertSee('Before an rsync or SFTP deploy to production, it backs up the files the deploy will change', false)
+            ->assertSee('If that backup fails, nothing goes out unless the owner says so.', false)
+            ->assertSee('A git deploy copies nothing first', false)
+            ->assertDontSee('None of that has been done for the Pincer', false)
+            ->assertDontSee('A backup of the live site is taken before each production deploy', false)
             ->assertDontSee('daily backup', false)
             ->assertDontSee('Turnstile', false)
             ->assertSee('href="https://in-a-box.online"', false)

@@ -39,6 +39,8 @@ class FictionalQandaTest extends TestCase
             ->assertSee('has not said any of the answers below', false)
             ->assertSee('<h3>Who planned the site?</h3>', false)
             ->assertSee('isn’t bookable', false)
+            ->assertSee('Before an rsync or SFTP deploy to production it backs up what’s about to change', false)
+            ->assertDontSee('back the live site up before each deploy', false)
             ->assertSee('href="/built-with"', false)
             ->assertDontSee('Book now', false)
             ->assertDontSee('Buy tickets', false);
@@ -69,7 +71,7 @@ class FictionalQandaTest extends TestCase
             ->assertOk()
             ->assertSee('What MultiVac did on this site', false)
             ->assertSee('What the box does for a real site', false)
-            ->assertSee('None of that has been done for the Pincer.', false)
+            ->assertSee('Some of that list happened on the Pincer and some didn’t.', false)
             ->assertSee('href="/whats-on/glynn-quelch-q-and-a"', false);
     }
 }
