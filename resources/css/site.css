@@ -291,3 +291,36 @@ h3 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
     .site-footer__name { font-size: 2.25rem; }
     .site-footer__pinkcrab { grid-template-columns: 1fr 1fr; gap: 2rem; }
 }
+
+.enquiry__form-wrap { display: grid; gap: 1rem; max-width: 39rem; }
+.enquiry__form-wrap h2 { font-size: clamp(2.2rem, 3.8vw, 3.5rem); }
+.enquiry__form-wrap > p { color: var(--muted); }
+.enquiry__success, .enquiry__errors { padding: 1rem; border-left: 4px solid var(--plum); background: var(--paper); }
+.enquiry__success { color: var(--ink) !important; }
+.enquiry__errors { color: var(--plum); }
+.enquiry-form { display: grid; gap: 1rem; }
+.enquiry-form__field { display: grid; gap: 0.4rem; }
+.enquiry-form label { font-size: 0.875rem; font-weight: 700; }
+.enquiry-form__optional { color: var(--muted); font-weight: 400; }
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 0;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+}
+.enquiry-form textarea { min-height: 7.875rem; resize: vertical; }
+.enquiry-form [aria-invalid="true"] { border-color: var(--plum); }
+.enquiry-form__error { color: var(--plum); font-size: 0.875rem; }
+.enquiry-form__disclaimer { color: var(--muted); font-size: 0.875rem; }
+.enquiry-form .button { border: 0; justify-self: start; font-family: var(--font-body); cursor: pointer; }
+.enquiry-form__honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+@media (min-width: 64rem) {
+    .enquiry { grid-template-columns: 21.875rem minmax(0, 1fr); align-items: start; gap: clamp(2rem, 6vw, 5.5rem); }
+}

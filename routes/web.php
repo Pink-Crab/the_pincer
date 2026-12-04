@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\DemoEnquiryController;
 use Illuminate\Support\Facades\Route;
 
-// Route::statamic('example', 'example-view', [
-//    'title' => 'Example'
-// ]);
+Route::post('/demo-enquiry', [DemoEnquiryController::class, 'store'])
+    ->name('pincer.demo-enquiry');
