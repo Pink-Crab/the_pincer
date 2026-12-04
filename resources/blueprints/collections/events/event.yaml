@@ -63,7 +63,7 @@ tabs:
             field:
               type: bard
               display: 'Practical details'
-              buttons: [bold, italic, unorderedlist, anchor]
+              buttons: [h3, bold, italic, unorderedlist, anchor]
               remove_empty_nodes: trim
           -
             handle: price_note

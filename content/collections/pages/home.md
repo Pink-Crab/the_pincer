@@ -40,16 +40,14 @@ sections:
   type: feature
   enabled: true
   eyebrow: 03 / What’s on
-  heading: The Thursday Quiz
-  event:
-  - 452c581d-a3fe-49b3-825b-cab98b247830
-  text: Bring your cleverest mates, or just the ones who buy a round. Teams of up to six.
-  link_label: See what’s on
-  link: entry::fc0ec227-f814-4f6c-b5ce-fb3e1dc1680a
+  heading: Ask how this site was built.
+  text: A made-up Q&A night with Glynn Quelch of PinkCrab, on a fictional date. The questions are real ones, answered from the record of how the box planned and built this site.
+  link_label: Read the Q&A
+  link: entry::584d920f-06c2-46ac-8f08-e9ab54d0f961
   image_side: left
   tone: ink
   image:
-  - quiz-night-table.jpg
+  - the-snug-fireside.jpg
 - id: 856a9481-e48b-4054-8b4e-5b1130b6cc9c
   type: feature
   enabled: true

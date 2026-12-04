@@ -151,10 +151,11 @@ class BuiltWithTest extends TestCase
             ->assertOk()
             ->assertSee('<title>Built with Statamic · The Pink Pincer</title>', false)
             ->assertSee('planned and built by MultiVac', false)
-            ->assertSee('What was actually done here', false)
-            ->assertSee('not yet done for this demo', false)
-            ->assertSee('no recorded backup, so no backup of this demo has been taken and none is promised', false)
+            ->assertSee('What MultiVac did on this site', false)
+            ->assertSee('What the box does for a real site', false)
+            ->assertSee('None of that has been done for the Pincer. It has no host, no backups, no mailing list, no analytics and no calendar', false)
             ->assertDontSee('daily backup', false)
+            ->assertDontSee('Turnstile', false)
             ->assertSee('href="https://in-a-box.online"', false)
             ->assertSee('href="https://pinkcrab.co.uk"', false);
 
