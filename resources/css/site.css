@@ -160,7 +160,7 @@ h3 { font-size: var(--heading-3); }
 /* Breadcrumb trail at the top of every inner page's introduction */
 .breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); font-weight: 600; }
 .breadcrumbs li { display: flex; align-items: center; }
-.breadcrumbs li + li::before { content: "/" / ""; padding-inline: var(--space-2xs); color: var(--muted); }
+.breadcrumbs li + li::before { content: "/"; content: "/" / ""; padding-inline: var(--space-2xs); color: var(--muted); }
 .breadcrumbs a { display: inline-block; padding-block: var(--space-3xs); color: var(--plum); text-decoration: none; }
 .breadcrumbs a:hover, .breadcrumbs a:focus-visible { text-decoration: underline; }
 .breadcrumbs [aria-current="page"] { color: var(--ink); }
