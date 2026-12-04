@@ -1,0 +1,124 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Support\BuiltWith;
+use Statamic\Facades\Blueprint;
+use Statamic\Facades\Collection;
+use Tests\TestCase;
+
+/** /built-with/ is read from Statamic's own registry, not from copied lists, and leaves sensitive things out. */
+class BuiltWithTest extends TestCase
+{
+    public function test_every_collection_in_statamic_is_listed_with_its_route(): void
+    {
+        $html = $this->get('/built-with')->assertOk()->getContent();
+
+        foreach (Collection::all() as $collection) {
+            $this->assertStringContainsString('<code>'.$collection->handle().'</code>', $html, $collection->handle());
+            if ($route = $collection->route('default')) {
+                $this->assertStringContainsString(e($route), $html, $route);
+            }
+        }
+    }
+
+    public function test_a_topic_shows_the_field_handles_of_its_blueprint(): void
+    {
+        $html = $this->get('/built-with/events')->assertOk()->getContent();
+
+        $blueprint = Collection::findByHandle('events')->entryBlueprint();
+        $this->assertNotEmpty($blueprint->fields()->all());
+        foreach ($blueprint->fields()->all() as $field) {
+            $this->assertStringContainsString('<code>'.$field->handle().'</code>', $html, $field->handle());
+        }
+    }
+
+    public function test_the_menu_dish_bard_set_and_its_fields_are_read_from_the_blueprint(): void
+    {
+        $this->get('/built-with/menus')
+            ->assertOk()
+            ->assertSee('menu_content › menu_item', false)
+            ->assertSee('dish_name, description, price, dietary', false);
+    }
+
+    public function test_the_collection_tree_is_read_from_the_structure(): void
+    {
+        $this->get('/built-with/spaces')
+            ->assertOk()
+            ->assertSee('COLLECTION TREE', false)
+            ->assertSee('The Snug', false);
+    }
+
+    public function test_a_topic_uses_the_collection_named_in_its_entry_not_the_entry_own_collection(): void
+    {
+        $this->get('/built-with/people')->assertOk()->assertSee('<code>people</code>', false)->assertSee('<code>person</code>', false);
+    }
+
+    public function test_only_this_sites_own_routes_are_listed_and_never_the_control_panel(): void
+    {
+        $html = $this->get('/built-with/forms')->assertOk()->getContent();
+
+        $this->assertStringContainsString('POST /demo-enquiry', $html);
+        $this->assertStringNotContainsString('/cp/', $html);
+        $this->assertStringNotContainsString('{segments', $html);
+    }
+
+    public function test_values_secrets_and_users_are_never_shown(): void
+    {
+        foreach (['/built-with', '/built-with/forms', '/built-with/images', '/built-with/publishing'] as $uri) {
+            $main = $this->mainOf($this->get($uri)->assertOk()->getContent());
+            $this->assertStringNotContainsString((string) config('app.key'), $main);
+            $this->assertStringNotContainsString('DB_', $main);
+            $this->assertStringNotContainsString('MAIL_', $main);
+            $this->assertStringNotContainsString('14867072', $main, 'global values stay out of the notes');
+            $this->assertStringNotContainsString('Blueprint user', $main);
+        }
+    }
+
+    public function test_a_collection_can_be_hidden_by_config(): void
+    {
+        config(['pincer.built_with.hidden_collections' => ['people']]);
+
+        $main = $this->mainOf($this->get('/built-with')->assertOk()->getContent());
+        $this->assertStringNotContainsString('<code>people</code>', $main);
+        $this->assertStringContainsString('<code>events</code>', $main);
+        $this->assertStringNotContainsString('<code>person</code>', $this->mainOf($this->get('/built-with/people')->getContent()));
+    }
+
+    public function test_a_topic_ignores_a_handle_that_is_not_a_collection(): void
+    {
+        $this->assertNull(app(BuiltWith::class)->collection('../../.env'));
+        $this->assertNull(app(BuiltWith::class)->container('..'));
+        $this->assertNull(app(BuiltWith::class)->collection('nope'));
+    }
+
+    public function test_the_page_has_its_own_title_and_description_and_the_honest_split(): void
+    {
+        $this->get('/built-with')
+            ->assertOk()
+            ->assertSee('<title>Built with Statamic · The Pink Pincer</title>', false)
+            ->assertSee('planned and built by MultiVac', false)
+            ->assertSee('What was actually done here', false)
+            ->assertSee('not yet done for this demo', false)
+            ->assertSee('No backup of this demo has been taken', false)
+            ->assertSee('href="https://in-a-box.online"', false)
+            ->assertSee('href="https://pinkcrab.co.uk"', false);
+
+        $this->assertSame(1, preg_match('#<meta name="description" content="[^"]{60,200}">#', $this->get('/built-with')->getContent()));
+    }
+
+    public function test_the_blueprint_facade_and_the_page_agree_on_the_docs_blueprint(): void
+    {
+        $handles = Blueprint::in('collections/docs')->first()->fields()->all()->map->handle()->all();
+
+        $this->assertContains('described_collection', $handles);
+        $this->assertNotContains('route_example', $handles, 'no hand-typed copies of what Statamic already knows');
+    }
+
+    private function mainOf(string $html): string
+    {
+        preg_match('#<main.*?</main>#s', $html, $m);
+
+        return $m[0] ?? '';
+    }
+}

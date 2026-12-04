@@ -4,3 +4,4 @@ structure:
 route: '{parent_uri}/{slug}'
 template: '@blueprint'
 propagate: true
+revisions: true

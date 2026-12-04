@@ -1,0 +1,46 @@
+title: 'Build note'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            handle: eyebrow
+            field: { type: text, display: Eyebrow }
+          -
+            handle: standfirst
+            field: { type: textarea, display: Standfirst }
+          -
+            handle: described_collection
+            field:
+              type: collections
+              display: 'Collection described'
+              max_items: 1
+              instructions: 'The route, tree, blueprint fields and Bard sets shown on this page are read from this collection.'
+          -
+            handle: asset_container
+            field: { type: text, display: 'Asset container handle', instructions: 'Optional. Shows that container''s blueprint fields.', validate: ['max:60', 'regex:/^[a-z0-9_]*$/'] }
+          -
+            handle: show_form_routes
+            field: { type: toggle, display: 'Show the public form routes', default: false }
+          -
+            handle: notes
+            field:
+              type: bard
+              display: Notes
+              buttons: [h2, bold, italic, unorderedlist, anchor]
+              remove_empty_nodes: trim
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }
+          -
+            import: seo

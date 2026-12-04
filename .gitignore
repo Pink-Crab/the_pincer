@@ -46,3 +46,6 @@ bootstrap/cache/*
 /storage/framework/cache/*
 !/storage/framework/cache/.gitignore
 !/storage/framework/cache/data/
+
+# Control panel users hold password hashes: never commit them.
+/users/*.yaml

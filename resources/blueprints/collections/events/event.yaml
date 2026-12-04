@@ -9,6 +9,9 @@ tabs:
             handle: title
             field: { type: text, required: true, display: Title, validate: [required] }
           -
+            handle: source_id
+            field: { type: text, display: 'Source ID', instructions: 'Optional stable ID for future source mapping; leave blank for hand-authored demo entries.' }
+          -
             handle: summary
             field: { type: text, display: 'List summary', validate: [required, 'max:140'] }
           -
@@ -62,7 +65,6 @@ tabs:
               display: 'Practical details'
               buttons: [bold, italic, unorderedlist, anchor]
               remove_empty_nodes: trim
-              sets: false
           -
             handle: price_note
             field: { type: text, display: 'Price note' }

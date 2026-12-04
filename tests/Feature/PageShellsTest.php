@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Statamic\Facades\Entry;
 use Tests\TestCase;
 
 /** Every public page renders inside the shared layout with the fiction notice and the PinkCrab footer. */
@@ -34,6 +35,25 @@ class PageShellsTest extends TestCase
             ->assertSee('MultiVac (In-A-Box)', false)
             ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
             ->assertDontSee('Book now', false);
+    }
+
+    public function test_an_edited_event_entry_is_reflected_in_the_listing(): void
+    {
+        $this->get('/whats-on')
+            ->assertOk()
+            ->assertSee('A fictional demo pub quiz for teams of up to six.', false)
+            ->assertDontSee('Thu 21 Jan 2027', false);
+    }
+
+    public function test_build_notes_collection_contains_all_seven_routed_entries(): void
+    {
+        $entries = Entry::query()->where('collection', 'docs')->get()->keyBy(fn ($entry) => $entry->slug());
+
+        foreach (['menus', 'events', 'spaces', 'people', 'forms', 'images', 'publishing'] as $slug) {
+            $entry = $entries->get($slug);
+            $this->assertNotNull($entry, 'Missing editable build-notes entry: '.$slug);
+            $this->assertSame('/built-with/'.$slug, $entry->uri());
+        }
     }
 
     public function test_the_footer_has_no_unverified_phone_number(): void

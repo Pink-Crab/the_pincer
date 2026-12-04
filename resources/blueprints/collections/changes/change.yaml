@@ -21,7 +21,6 @@ tabs:
               display: Body
               buttons: [bold, italic, unorderedlist, anchor]
               remove_empty_nodes: trim
-              sets: false
           -
             handle: related
             field: { type: link, display: 'Related link' }
@@ -34,7 +33,7 @@ tabs:
               type: select
               display: Source
               default: manual
-              options: { manual: 'Written by hand', calendar-sync: 'Calendar sync (not connected yet)' }
+              options: { manual: 'Written by hand' }
               instructions: 'Only real, verified changes belong here.'
   sidebar:
     display: Sidebar

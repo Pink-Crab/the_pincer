@@ -30,7 +30,6 @@ tabs:
               smart_typography: true
               link_collections: [pages]
               container: pub_images
-              sets: false
           -
             handle: link_label
             field: { type: text, display: 'Closing link label' }

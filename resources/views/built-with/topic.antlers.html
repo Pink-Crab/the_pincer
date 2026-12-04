@@ -1,0 +1,50 @@
+<div class="docs">
+    <header class="docs__masthead"><span>PINKCRAB / BUILD NOTES</span><a href="/built-with/">← Build notes</a></header>
+    {{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" }}
+    <section class="docs__body">
+        {{ if described_collection }}
+        {{ built_with:collection :handle="described_collection" }}
+            <p class="docs__label">ROUTE AND RECORD · READ FROM THE COLLECTION</p>
+            <dl>
+                <dt>COLLECTION</dt><dd><code>{{ handle | sanitize }}</code> · {{ entries }} published {{ if entries == 1 }}entry{{ else }}entries{{ /if }}</dd>
+                <dt>ROUTE</dt><dd>{{ if route }}<code>{{ route | sanitize }}</code>{{ else }}No public route of its own: its entries are shown inside other pages.{{ /if }}</dd>
+                {{ if sample }}<dt>EXAMPLE</dt><dd>{{ if sample:url }}<a href="{{ sample:url | sanitize }}">{{ sample:title | sanitize }}</a> · {{ /if }}<code>{{ sample:file | sanitize }}</code></dd>{{ /if }}
+                <dt>PREVIEW</dt><dd>{{ if revisions }}Revisions are on: edits wait as a working copy until published.{{ else }}Live Preview shows unsaved edits; saving publishes them.{{ /if }}</dd>
+            </dl>
+            {{ if tree }}
+            <p class="docs__label">COLLECTION TREE</p>
+            <ul class="docs__tree">
+                {{ tree }}<li data-depth="{{ depth }}">{{ if url }}<a href="{{ url | sanitize }}">{{ title | sanitize }}</a>{{ else }}{{ title | sanitize }}{{ /if }}</li>{{ /tree }}
+            </ul>
+            {{ /if }}
+            {{ blueprints }}
+            <p class="docs__label">FIELD HANDLES · BLUEPRINT <code>{{ handle | sanitize }}</code></p>
+            <ul class="docs__fields">
+                {{ fields }}{{ partial:partials/docs-row :code="handle" :text="label" :note="type" }}{{ /fields }}
+            </ul>
+            {{ if sets }}
+            <p class="docs__label">BARD SETS IN THIS BLUEPRINT</p>
+            <ul class="docs__fields">
+                {{ sets }}{{ partial:partials/docs-row :code="path" :text="summary" note="set" }}{{ /sets }}
+            </ul>
+            {{ /if }}
+            {{ /blueprints }}
+        {{ /built_with:collection }}
+        {{ /if }}
+        {{ if asset_container }}
+        {{ built_with:container :handle="asset_container" }}
+            <p class="docs__label">ASSET CONTAINER <code>{{ handle | sanitize }}</code> · FIELD HANDLES</p>
+            <ul class="docs__fields">
+                {{ fields }}{{ partial:partials/docs-row :code="handle" :text="label" :note="type" }}{{ /fields }}
+            </ul>
+        {{ /built_with:container }}
+        {{ /if }}
+        {{ if show_form_routes }}
+        <p class="docs__label">PUBLIC FORM ROUTES</p>
+        <ul class="docs__fields">
+            {{ built_with:routes method="POST" }}{{ partial:partials/docs-row :code="label" :text="handler" note="route" }}{{ /built_with:routes }}
+        </ul>
+        {{ /if }}
+        {{ if notes }}<div class="docs__notes prose">{{ notes }}</div>{{ /if }}
+    </section>
+</div>
