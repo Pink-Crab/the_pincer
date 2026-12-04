@@ -1,0 +1,6 @@
+title: Events
+route: '{mount}/{slug}'
+mount: fc0ec227-f814-4f6c-b5ce-fb3e1dc1680a
+template: '@blueprint'
+sort_field: starts_at
+sort_dir: asc

@@ -1,0 +1,105 @@
+title: 'Home page'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            handle: sections
+            field:
+              type: replicator
+              display: Sections
+              collapse: true
+              sets:
+                home:
+                  display: 'Home sections'
+                  sets:
+                    hero:
+                      display: Hero
+                      icon: image
+                      fields:
+                        -
+                          handle: heading
+                          field: { type: text, display: 'Heading (use a slash for the line break)', validate: [required] }
+                        -
+                          handle: text
+                          field: { type: textarea, display: Text, rows: 2 }
+                        -
+                          handle: button_label
+                          field: { type: text, display: 'Button label' }
+                        -
+                          handle: button_link
+                          field: { type: link, display: 'Button link' }
+                        -
+                          handle: caption
+                          field: { type: text, display: 'Photo caption' }
+                        -
+                          import: picture
+                    notes_strip:
+                      display: 'Pub notes strip'
+                      icon: list
+                      fields:
+                        -
+                          handle: use_globals
+                          field: { type: html, display: Source, html: 'Reads the "Pub details" global set.' }
+                    welcome:
+                      display: 'Welcome (two columns)'
+                      icon: text
+                      fields:
+                        -
+                          handle: heading
+                          field: { type: text, display: Heading, validate: [required] }
+                        -
+                          handle: text
+                          field: { type: textarea, display: Text }
+                    feature:
+                      display: 'Editorial feature (split)'
+                      icon: layout
+                      fields:
+                        -
+                          handle: heading
+                          field: { type: text, display: Heading, validate: [required] }
+                        -
+                          handle: event
+                          field: { type: entries, display: 'Show the next night of', collections: [events], max_items: 1, create: false }
+                        -
+                          handle: text
+                          field: { type: textarea, display: Text }
+                        -
+                          handle: link_label
+                          field: { type: text, display: 'Link label' }
+                        -
+                          handle: link
+                          field: { type: link, display: Link }
+                        -
+                          handle: image_side
+                          field: { type: button_group, display: 'Image side', default: right, options: { left: Left, right: Right } }
+                        -
+                          handle: tone
+                          field: { type: button_group, display: 'Band colour', default: sand, options: { sand: Sand, ink: Ink, cream: Cream } }
+                        -
+                          import: picture
+                    enquiry_cta:
+                      display: 'Enquiry call to action'
+                      icon: mail
+                      fields:
+                        -
+                          handle: heading
+                          field: { type: text, display: Heading, validate: [required] }
+                        -
+                          handle: text
+                          field: { type: textarea, display: Text }
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }
+          -
+            import: seo

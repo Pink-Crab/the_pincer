@@ -1,0 +1,45 @@
+title: 'Pub details'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: pub_name
+            field: { type: text, display: 'Pub name', validate: [required] }
+          -
+            handle: region_line
+            field: { type: text, display: 'County line' }
+          -
+            handle: hours
+            field: { type: text, display: 'Example opening hours' }
+          -
+            handle: notes_strip
+            field:
+              type: grid
+              display: 'Pub notes strip'
+              mode: stacked
+              max_rows: 6
+              fields:
+                -
+                  handle: text
+                  field: { type: text, display: Text, validate: [required] }
+          -
+            handle: notes_strip_short
+            field: { type: text, display: 'Notes strip (mobile, one line)' }
+          -
+            handle: enquire_link
+            field: { type: link, display: 'Enquiry page', validate: [required] }
+          -
+            handle: fiction_line
+            field: { type: text, display: 'Footer fiction line', validate: [required] }
+          -
+            handle: fiction_notice
+            field: { type: textarea, display: 'Fiction notice (every page)', validate: [required] }
+          -
+            handle: enquiry_notice_heading
+            field: { type: text, display: 'Enquiry page notice heading' }
+          -
+            handle: enquiry_notice
+            field: { type: textarea, display: 'Enquiry page notice' }

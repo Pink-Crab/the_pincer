@@ -1,0 +1,36 @@
+{{ section:header }}{{ partial:partials/docs-masthead }}{{ /section:header }}
+<div class="docs">
+    {{ partial:partials/intro :heading="title" :standfirst="standfirst" }}
+    <section class="docs__body">
+        <div class="docs__notes prose">{{ content }}</div>
+
+        <h2 class="docs__label">BUILD NOTES</h2>
+        <ol class="docs__topics">
+            {{ collection:docs sort="position:asc" limit="50" }}
+                <li><span>0{{ count }}</span><div><h3><a href="{{ url | sanitize }}">{{ title | sanitize }}</a></h3><p>{{ standfirst | sanitize }}</p></div></li>
+            {{ /collection:docs }}
+        </ol>
+
+        <h2 class="docs__label">COLLECTIONS · READ FROM STATAMIC</h2>
+        <ul class="docs__fields docs__fields--wide">
+            {{ built_with:collections }}
+                {{ partial:partials/docs-row :code="handle" :text="summary" :note="entries_label" }}
+            {{ /built_with:collections }}
+        </ul>
+
+        <h2 class="docs__label">GLOBAL SETS · FIELD HANDLES ONLY</h2>
+        <ul class="docs__fields docs__fields--wide">
+            {{ built_with:globals }}
+                {{ partial:partials/docs-row :code="handle" :text="summary" :note="count_label" }}
+            {{ /built_with:globals }}
+        </ul>
+
+        <h2 class="docs__label">ROUTES ADDED BY THIS SITE'S OWN CODE</h2>
+        <ul class="docs__fields docs__fields--wide">
+            {{ built_with:routes }}
+                {{ partial:partials/docs-row :code="label" :text="handler" note="route" }}
+            {{ /built_with:routes }}
+        </ul>
+        <p class="docs__note">Only structure is shown. Values held in global sets, form submissions, users, control panel routes and server settings are never read by this page.</p>
+    </section>
+</div>

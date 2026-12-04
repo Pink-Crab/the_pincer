@@ -1,0 +1,12 @@
+title: 'Photo strip'
+fields:
+  -
+    handle: strip_image
+    field:
+      type: assets
+      display: 'Photo strip'
+      container: pub_images
+      max_files: 1
+      mode: grid
+      restrict: true
+      show_filename: false

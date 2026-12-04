@@ -1,0 +1,7 @@
+{{# Page introduction band. Params: heading, standfirst, detail (a plain fact line, e.g. a room's seating), no_crumbs ("true" leaves out the breadcrumb trail, for pages outside the site tree) #}}
+<section class="intro">
+    {{ unless no_crumbs }}{{ partial:partials/breadcrumbs }}{{ /unless }}
+    <h1>{{ heading | sanitize }}</h1>
+    {{ if standfirst }}<p class="intro__standfirst">{{ standfirst | sanitize }}</p>{{ /if }}
+    {{ if detail }}<p class="detail">{{ detail | sanitize }}</p>{{ /if }}
+</section>

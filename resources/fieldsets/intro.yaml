@@ -1,0 +1,5 @@
+title: 'Page introduction'
+fields:
+  -
+    handle: standfirst
+    field: { type: textarea, display: Standfirst, rows: 2, validate: ['max:300'] }

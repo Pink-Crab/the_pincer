@@ -1,0 +1,7 @@
+{{# Hairline-ruled list row. Params: title, summary, url, tag (heading level, default h3) #}}
+<li class="ruled-row">
+    <div class="ruled-row__text">
+        <{{ tag ?? 'h3' }}><a href="{{ url }}">{{ title | sanitize }}</a></{{ tag ?? 'h3' }}>
+        <p>{{ summary | sanitize }}</p>
+    </div>
+</li>

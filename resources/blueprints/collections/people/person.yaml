@@ -1,0 +1,34 @@
+title: Person
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Name, validate: [required] }
+          -
+            handle: role
+            field: { type: text, display: Role, validate: [required, 'max:60'] }
+          -
+            handle: bio
+            field: { type: textarea, display: Bio, rows: 3, validate: [required, 'max:400'] }
+          -
+            handle: portrait
+            field:
+              type: assets
+              display: Portrait
+              instructions: 'Optional. The supplied design has no staff portraits.'
+              container: pub_images
+              max_files: 1
+              mode: grid
+              restrict: true
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }

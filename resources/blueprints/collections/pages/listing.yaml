@@ -1,0 +1,39 @@
+title: 'Listing page'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            import: intro
+          -
+            handle: source
+            field:
+              type: select
+              display: 'What it lists'
+              options: { menus: Menus, events: 'Events (what’s on)', spaces: Spaces, people: People, changes: 'What we changed' }
+              validate: [required]
+          -
+            import: strip_image
+          -
+            handle: list_heading
+            field: { type: text, display: 'List heading', instructions: 'E.g. "Coming up".' }
+          -
+            handle: closing_note
+            field: { type: textarea, display: 'Closing note', rows: 2 }
+          -
+            import: enquiry_cta
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }
+          -
+            import: seo

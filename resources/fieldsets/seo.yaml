@@ -1,0 +1,5 @@
+title: SEO
+fields:
+  -
+    handle: meta_description
+    field: { type: textarea, display: 'Meta description', rows: 2, instructions: 'Falls back to the standfirst or summary.', validate: ['max:200'] }

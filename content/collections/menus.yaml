@@ -1,0 +1,7 @@
+title: Menus
+route: '{mount}/{slug}'
+mount: d3ef0fec-67bd-40b9-a2b2-d73ff596ce01
+template: '@blueprint'
+structure:
+  root: false
+  max_depth: 1

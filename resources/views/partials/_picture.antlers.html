@@ -1,0 +1,9 @@
+{{# Responsive Glide picture. Params: photo (asset url), alt, preset (e.g. "strip"; "strip_m" is the mobile crop), eager (true for the first screen) #}}
+{{ if photo }}
+    <picture class="picture">
+        {{ glide :src="photo" preset="{preset}_m" }}<source media="(max-width: 47.5rem)" srcset="{{ url }}" width="{{ width }}" height="{{ height }}">{{ /glide }}
+        {{ glide :src="photo" preset="{preset}" }}
+            <img src="{{ url }}" width="{{ width }}" height="{{ height }}" alt="{{ alt | sanitize }}"{{ if eager }} fetchpriority="high"{{ else }} loading="lazy"{{ /if }} decoding="async">
+        {{ /glide }}
+    </picture>
+{{ /if }}

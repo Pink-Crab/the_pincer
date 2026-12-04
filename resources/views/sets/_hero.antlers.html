@@ -1,0 +1,9 @@
+<section class="hero">
+    <div class="hero__photo">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="hero" eager="true" }}</div>
+    <div class="hero__copy">
+        <h1>{{ heading | sanitize | replace('/', '<br>') }}</h1>
+        {{ if text }}<p>{{ text | sanitize }}</p>{{ /if }}
+        {{ if button_link }}<a class="button" href="{{ button_link }}">{{ button_label | sanitize }}</a>{{ /if }}
+    </div>
+    {{ if caption }}<p class="hero__caption">{{ caption | sanitize }}</p>{{ /if }}
+</section>

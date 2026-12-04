@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ site:short_locale }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#f8f0e3">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/pink-pincer-favicon-32.png" media="(prefers-color-scheme: light)">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/pink-pincer-favicon-cream-32.png" media="(prefers-color-scheme: dark)">
+        {{ partial:partials/seo }}
+        {{ vite src="resources/js/site.js|resources/css/site.css" }}
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        {{ yield:header }}{{ partial:partials/nav }}{{ /yield:header }}
+        <main id="main">
+            {{ template_content }}
+        </main>
+        {{ partial:partials/footer }}
+    </body>
+</html>

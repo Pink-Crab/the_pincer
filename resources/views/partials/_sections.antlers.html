@@ -1,0 +1,4 @@
+{{# The one loop over page sections: one partial per set in sets/. Disabled sets are dropped by Statamic. #}}
+{{ sections }}
+    {{ partial src="sets/{type}" }}
+{{ /sections }}

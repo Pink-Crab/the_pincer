@@ -1,0 +1,7 @@
+{{ if event }}
+    {{ events:next field="event" }}
+        {{ partial:partials/split :tone="tone" :image_side="image_side" :heading="heading" :occurs_at="occurs_at" :text="text" :link="link" :link_label="link_label" :image="image" :button="tone == 'ink'" }}
+    {{ /events:next }}
+{{ else }}
+    {{ partial:partials/split :tone="tone" :image_side="image_side" :heading="heading" :text="text" :link="link" :link_label="link_label" :image="image" :button="tone == 'ink'" }}
+{{ /if }}

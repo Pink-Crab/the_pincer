@@ -1,0 +1,8 @@
+title: 'Enquiry call to action'
+fields:
+  -
+    handle: cta_heading
+    field: { type: text, display: 'Call to action heading', validate: ['max:80'] }
+  -
+    handle: cta_text
+    field: { type: textarea, display: 'Call to action text', rows: 2, validate: ['max:200'] }

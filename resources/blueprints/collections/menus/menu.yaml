@@ -1,0 +1,65 @@
+title: Menu
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field: { type: text, required: true, display: Title, validate: [required] }
+          -
+            handle: summary
+            field: { type: text, display: 'List summary', instructions: 'One line shown on the menus page, e.g. "Roasts and all the good bits · Sun, 12–4pm".', validate: [required, 'max:120'] }
+          -
+            import: intro
+          -
+            handle: served
+            field: { type: text, display: 'When it is served', instructions: 'One plain line under the menu heading, e.g. "Served Sundays, 12–4pm".', validate: ['max:80'] }
+          -
+            import: picture
+          -
+            handle: menu_content
+            field:
+              type: bard
+              display: 'Menu content'
+              instructions: 'Use Heading 2 for a section ("From the roasting tin") and the Menu item set for each dish.'
+              buttons: [h2]
+              remove_empty_nodes: trim
+              sets:
+                menu:
+                  display: 'Menu'
+                  sets:
+                    menu_item:
+                      display: 'Menu item'
+                      icon: list
+                      fields:
+                        -
+                          handle: dish_name
+                          field: { type: text, display: Dish, validate: [required, 'max:80'] }
+                        -
+                          handle: description
+                          field: { type: text, display: Description, validate: ['max:160'] }
+                        -
+                          handle: price
+                          field: { type: text, display: Price, instructions: 'With the symbol, e.g. £24.', validate: ['max:12'] }
+                        -
+                          handle: dietary
+                          field:
+                            type: select
+                            display: Dietary
+                            clearable: true
+                            options: { V: Vegetarian, VG: Vegan, GF: 'Gluten free' }
+          -
+            handle: footnote
+            field: { type: text, display: Footnote, default: 'V = vegetarian. Please tell us about allergies when you order.' }
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field: { type: slug, localizable: true, validate: ['max:200'] }
+          -
+            import: seo

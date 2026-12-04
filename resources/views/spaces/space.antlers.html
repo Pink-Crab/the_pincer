@@ -1,0 +1,15 @@
+{{ partial:partials/intro :heading="title" :standfirst="summary" detail="Seats up to {capacity_seated}" }}
+<div class="strip">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="strip" eager="true" }}</div>
+<section class="prose room-details">
+    {{ if access_notes }}
+        <h2>Good to know</h2>
+        <p>{{ access_notes | sanitize }}</p>
+    {{ /if }}
+    {{ if gallery }}
+        <figure class="gallery">
+            {{ gallery }}{{ partial:partials/picture :photo="url" :alt="alt" preset="gallery" }}{{ /gallery }}
+            {{ if gallery_label }}<figcaption>{{ gallery_label | sanitize }}</figcaption>{{ /if }}
+        </figure>
+    {{ /if }}
+</section>
+{{ partial:partials/cta :heading="cta_heading" :text="cta_text" qs="?room={slug}" }}

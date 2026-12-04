@@ -1,0 +1,33 @@
+title: 'Pub image'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: alt
+            field:
+              type: text
+              display: 'Alt text'
+              instructions: 'Say what the picture shows, in one sentence. Leave blank only for pictures that are purely decoration.'
+              validate:
+                - required
+                - 'max:200'
+          -
+            handle: caption
+            field:
+              type: text
+              display: Caption
+              instructions: 'Shown beside the picture where the design has a caption.'
+              validate:
+                - 'max:120'
+          -
+            handle: provenance
+            field:
+              type: text
+              display: 'Where it came from'
+              instructions: 'Source and licence, e.g. "AI-generated for the Pink Pincer design (Glynn, Pen.dev archive pincer.zip)".'
+              validate:
+                - required
+                - 'max:200'

@@ -1,0 +1,14 @@
+title: 'Pub images'
+disk: pub_images
+allow_uploads: true
+allow_downloading: true
+allow_renaming: true
+allow_moving: true
+create_folders: false
+source_preset: null
+warm_presets: null
+validate:
+  - image
+  - 'mimes:jpg,jpeg,png,webp'
+  - 'max:8192'
+  - 'dimensions:min_width=600,min_height=400,max_width=6000,max_height=6000'
