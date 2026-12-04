@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'turnstile' => [
+        'site_key' => env('PINK_PINCER_TURNSTILE_SITE_KEY'),
+        'secret_key' => env('PINK_PINCER_TURNSTILE_SECRET_KEY'),
+    ],
+
 ];

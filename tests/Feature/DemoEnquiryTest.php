@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Mail\DemoEnquiryMail;
 use App\Support\LocalEnquiry;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -23,6 +24,8 @@ class DemoEnquiryTest extends TestCase
     {
         parent::setUp();
         config()->set('pincer.local_enquiry_enabled', true);
+        config()->set('services.turnstile.site_key', 'test-turnstile-site-key');
+        config()->set('services.turnstile.secret_key', 'test-turnstile-secret-key');
         $this->nonce = Str::random(40);
         RateLimiter::clear('pincer-enquiry:'.hash('sha256', '127.0.0.1'));
     }
@@ -32,6 +35,7 @@ class DemoEnquiryTest extends TestCase
     {
         return [
             '_enquiry_nonce' => $this->nonce,
+            'cf-turnstile-response' => Str::random(40),
             'enquiry_type' => 'general',
             'name' => 'Local Test',
             'email' => 'local-test@example.net',
@@ -40,23 +44,34 @@ class DemoEnquiryTest extends TestCase
         ];
     }
 
-    public function test_local_page_shows_a_labelled_form_and_public_host_does_not(): void
+    public function test_local_and_staging_hosts_render_the_turnstile_form_and_public_host_does_not(): void
     {
         $this->get('/enquire')->assertOk()
             ->assertSee('Send a demo enquiry')
             ->assertSee('name="_enquiry_nonce"', false)
-            ->assertSee('for="enquiry-email"', false);
+            ->assertSee('for="enquiry-email"', false)
+            ->assertSee('id="enquiry-turnstile"', false)
+            ->assertSee('data-sitekey="test-turnstile-site-key"', false);
 
+        // This rendered HTTP request also catches malformed Blade expressions in the inline nonce script.
         $this->get('http://pink-pincer.pinkcrab.space/enquire')
+            ->assertOk()
+            ->assertSee('<form class="enquiry-form"', false)
+            ->assertSee('id="enquiry-turnstile"', false)
+            ->assertSee("action: 'pincer_enquiry'", false)
+            ->assertSee('challenges.cloudflare.com/turnstile/v0/api.js', false);
+
+        $this->get('http://pinkpincer.co.uk/enquire')
             ->assertOk()->assertDontSee('<form class="enquiry-form"', false);
 
         $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
-            ->post('http://pink-pincer.pinkcrab.space/demo-enquiry', $this->validData())->assertNotFound();
+            ->post('http://pink-pincer.co.uk/demo-enquiry', $this->validData())->assertNotFound();
     }
 
     public function test_valid_submission_sends_one_demo_mail_to_the_fixed_inbox(): void
     {
         Mail::fake();
+        $this->fakeSuccessfulSiteverify();
 
         $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
             ->post('/demo-enquiry', $this->validData())
@@ -69,6 +84,71 @@ class DemoEnquiryTest extends TestCase
                 && str_contains($mail->envelope()->subject, 'DEMO ENQUIRY')
                 && $mail->details['message'] === 'This is a fictional local demo enquiry test.';
         });
+    }
+
+    public function test_a_missing_turnstile_token_is_rejected_before_siteverify(): void
+    {
+        Mail::fake();
+        $missing = $this->validData();
+        unset($missing['cf-turnstile-response']);
+        $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
+            ->post('/demo-enquiry', $missing)->assertSessionHasErrors('turnstile');
+        Http::assertNothingSent();
+        Mail::assertNothingSent();
+    }
+
+    public function test_siteverify_rejects_invalid_or_expired_tokens_without_sending_mail(): void
+    {
+        $this->assertTurnstileRejected([
+            'success' => false,
+            'hostname' => 'pink-pincer.pinkcrab.space',
+            'action' => 'pincer_enquiry',
+        ]);
+    }
+
+    public function test_siteverify_requires_the_expected_hostname(): void
+    {
+        $this->assertTurnstileRejected([
+            'success' => true,
+            'hostname' => 'attacker.example',
+            'action' => 'pincer_enquiry',
+        ]);
+    }
+
+    public function test_siteverify_requires_the_expected_action(): void
+    {
+        $this->assertTurnstileRejected([
+            'success' => true,
+            'hostname' => 'pink-pincer.pinkcrab.space',
+            'action' => 'other_action',
+        ]);
+    }
+
+    private function assertTurnstileRejected(array $siteverify): void
+    {
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response($siteverify),
+        ]);
+        Mail::fake();
+        $response = $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
+            ->post('/demo-enquiry', $this->validData());
+        Mail::assertNothingSent();
+        $response->assertSessionHasErrors('turnstile');
+    }
+
+    public function test_a_turnstile_token_cannot_be_replayed(): void
+    {
+        Mail::fake();
+        $this->fakeSuccessfulSiteverify();
+        $data = $this->validData();
+        $data['cf-turnstile-response'] = 'single-use-token';
+
+        $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
+            ->post('/demo-enquiry', $data)->assertSessionHas('enquiry_sent');
+        $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
+            ->post('/demo-enquiry', $data)->assertSessionHasErrors('turnstile');
+
+        Mail::assertSentCount(1);
     }
 
     public function test_invalid_fields_and_honeypot_send_no_mail(): void
@@ -94,6 +174,7 @@ class DemoEnquiryTest extends TestCase
     public function test_missing_nonce_and_replay_send_no_extra_mail(): void
     {
         Mail::fake();
+        $this->fakeSuccessfulSiteverify();
 
         $invalid = $this->validData();
         $invalid['_enquiry_nonce'] = '';
@@ -111,18 +192,21 @@ class DemoEnquiryTest extends TestCase
     {
         Mail::fake();
 
-        $invalid = $this->validData();
-        $invalid['email'] = 'bad';
         for ($i = 0; $i < 5; $i++) {
+            $invalid = $this->validData();
+            $invalid['email'] = 'bad';
             $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
                 ->post('/demo-enquiry', $invalid)->assertSessionHasErrors('email');
         }
-        $this->post('/demo-enquiry', $invalid)->assertStatus(429);
+        $limited = $this->validData();
+        $limited['email'] = 'bad';
+        $this->post('/demo-enquiry', $limited)->assertStatus(429);
         Mail::assertNothingSent();
     }
 
     public function test_delivery_failure_is_reported_without_claiming_success(): void
     {
+        $this->fakeSuccessfulSiteverify();
         Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('Transport unavailable'));
 
         $this->withSession(['pincer_enquiry_nonce' => $this->nonce])
@@ -133,6 +217,7 @@ class DemoEnquiryTest extends TestCase
 
     public function test_the_recipient_and_the_return_page_are_read_from_the_globals_not_typed_again(): void
     {
+        $this->fakeSuccessfulSiteverify();
         $this->assertNull(config('pincer.enquiry_to'));
         $this->assertSame('hello@pinkcrab.co.uk', LocalEnquiry::recipient());
 
@@ -147,6 +232,7 @@ class DemoEnquiryTest extends TestCase
 
     public function test_room_options_prefill_and_server_check_all_follow_the_spaces_collection(): void
     {
+        $this->fakeSuccessfulSiteverify();
         $this->get('/enquire?room=the-snug')->assertOk()
             ->assertSee('<option value="general" >General enquiry</option>', false)
             ->assertSee('<option value="the-dining-room" >The Dining Room</option>', false)
@@ -176,6 +262,7 @@ class DemoEnquiryTest extends TestCase
     public function test_general_and_event_stay_valid_and_unknown_or_old_values_are_rejected(): void
     {
         Mail::fake();
+        $this->fakeSuccessfulSiteverify();
 
         $this->postType('general')->assertSessionHasNoErrors();
         $this->postType('event')->assertSessionHasNoErrors();
@@ -200,6 +287,17 @@ class DemoEnquiryTest extends TestCase
 
         return $this->withSession(['pincer_enquiry_nonce' => $nonce])
             ->post('/demo-enquiry', ['_enquiry_nonce' => $nonce, 'enquiry_type' => $type] + $this->validData());
+    }
+
+    private function fakeSuccessfulSiteverify(): void
+    {
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response([
+                'success' => true,
+                'hostname' => 'pink-pincer.pinkcrab.space',
+                'action' => 'pincer_enquiry',
+            ]),
+        ]);
     }
 
     /** Runs a test that edits the spaces collection, then puts the content files back byte for byte. */

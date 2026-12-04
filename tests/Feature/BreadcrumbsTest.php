@@ -87,6 +87,8 @@ class BreadcrumbsTest extends TestCase
 
     public function test_calls_to_action_keep_their_words_and_destinations(): void
     {
+        config()->set('services.turnstile.site_key', 'test-turnstile-site-key');
+        config()->set('services.turnstile.secret_key', 'test-turnstile-secret-key');
         $this->get('/spaces/the-snug')->assertSee('<a class="button" href="/enquire?room=the-snug">Make an enquiry</a>', false);
         $this->get('/whats-on/thursday-quiz')->assertSee('<a class="button" href="/enquire?event=thursday-quiz">Make an enquiry</a>', false);
         $this->get('/about')->assertSee('<li class="site-nav__cta"><a class="button" href="/enquire">Make an enquiry</a></li>', false);

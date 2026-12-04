@@ -22,6 +22,8 @@ class EnquiryProductionGateTest extends TestCase
     {
         parent::setUp();
         config()->set('pincer.local_enquiry_enabled', true);
+        config()->set('services.turnstile.site_key', 'test-turnstile-site-key');
+        config()->set('services.turnstile.secret_key', 'test-turnstile-secret-key');
         RateLimiter::clear('pincer-enquiry:'.hash('sha256', '127.0.0.1'));
     }
 

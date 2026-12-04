@@ -46,11 +46,12 @@ class SecurityHeaders
     {
         return implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'nonce-{$nonce}'",
+            "script-src 'self' 'nonce-{$nonce}' https://challenges.cloudflare.com",
             "style-src 'self' 'nonce-{$nonce}'",
             "img-src 'self' data:",
             "font-src 'self'",
-            "connect-src 'self'",
+            "connect-src 'self' https://challenges.cloudflare.com",
+            'frame-src https://challenges.cloudflare.com',
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

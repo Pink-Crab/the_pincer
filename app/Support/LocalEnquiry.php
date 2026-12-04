@@ -31,12 +31,13 @@ final class LocalEnquiry
             return false;
         }
 
-        $hosts = [$request->getHost()];
-        if ($forwarded = $request->header('X-Forwarded-Host')) {
-            $hosts[] = parse_url('http://'.explode(',', $forwarded)[0], PHP_URL_HOST);
-        }
-
-        return collect($hosts)->every(fn ($host) => in_array($host, ['127.0.0.1', 'localhost'], true));
+        // The dev site's trusted proxy rewrites Host from its own forwarded-host value before PHP.
+        // Do not parse X-Forwarded-Host here: only the exact staging hostname and loopback are allowed.
+        return in_array(strtolower($request->getHost()), [
+            '127.0.0.1',
+            'localhost',
+            'pink-pincer.pinkcrab.space',
+        ], true);
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace App\Tags;
 
 use App\Support\LocalEnquiry;
+use App\Support\TurnstileVerifier;
 use Illuminate\Support\Str;
 use Statamic\Tags\Tags;
 
@@ -10,7 +11,9 @@ class DemoEnquiry extends Tags
 {
     public function index(): string
     {
-        if (! LocalEnquiry::available(request())) {
+        $turnstile = app(TurnstileVerifier::class);
+
+        if (! LocalEnquiry::available(request()) || ! $turnstile->configured()) {
             return '';
         }
 
@@ -24,6 +27,7 @@ class DemoEnquiry extends Tags
             'nonce' => session('pincer_enquiry_nonce'),
             'types' => $types,
             'prefill' => LocalEnquiry::prefill(request(), $types),
+            'siteKey' => $turnstile->siteKey(),
         ])->render();
     }
 }
