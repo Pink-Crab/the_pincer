@@ -1,4 +1,5 @@
-{{# Blush enquiry band. Params: heading, text, qs (e.g. "?room=the-snug") #}}
+{{# Blush enquiry band. Params: heading, text, qs (e.g. "?room=the-snug"). Left out where the enquiry page is hidden. #}}
+{{ enquiry_listed }}
 <section class="cta">
     <div class="cta__copy">
         {{ if heading }}<h2>{{ heading | sanitize }}</h2>{{ /if }}
@@ -6,3 +7,4 @@
     </div>
     <a class="button" href="{{ pub_details:enquire_link }}{{ qs }}">Make an enquiry</a>
 </section>
+{{ /enquiry_listed }}

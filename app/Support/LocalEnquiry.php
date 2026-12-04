@@ -13,9 +13,21 @@ final class LocalEnquiry
 
     private const EVENT = ['event' => 'An event'];
 
+    /** The only environments where the demo enquiry page and its links exist. */
+    private const DEMO_ENVIRONMENTS = ['local', 'testing'];
+
+    /**
+     * Whether the enquiry page and every "Make an enquiry" link are shown. Off in any other environment, whatever
+     * PINCER_LOCAL_ENQUIRY_ENABLED says, until the live form has server-side Turnstile checks and authenticated mail.
+     */
+    public static function listed(): bool
+    {
+        return app()->environment(self::DEMO_ENVIRONMENTS);
+    }
+
     public static function available(Request $request): bool
     {
-        if (! config('pincer.local_enquiry_enabled') || ! app()->environment(['local', 'testing'])) {
+        if (! config('pincer.local_enquiry_enabled') || ! self::listed()) {
             return false;
         }
 

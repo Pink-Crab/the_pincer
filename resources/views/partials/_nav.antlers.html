@@ -10,7 +10,7 @@
             {{ nav:main max_depth="1" select="title|url|is_current|is_parent" }}
                 <li><a href="{{ url }}"{{ if is_current }} aria-current="page"{{ elseif is_parent }} aria-current="true"{{ /if }}>{{ title | sanitize }}</a></li>
             {{ /nav:main }}
-            <li class="site-nav__cta"><a class="button" href="{{ pub_details:enquire_link }}">Make an enquiry</a></li>
+            {{ enquiry_listed }}<li class="site-nav__cta"><a class="button" href="{{ pub_details:enquire_link }}">Make an enquiry</a></li>{{ /enquiry_listed }}
         </ul>
     </nav>
 </header>
