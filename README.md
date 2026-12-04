@@ -25,7 +25,7 @@ vendor/bin/pint --test app tests
 ## Structure
 
 - Collections: `pages` (blueprints `home`, `page`, `listing`), `menus` (Bard menu with a `menu_item` set), `events` (dated, monthly repeats), `spaces`, `people`, `changes`.
-- Asset container `pub_images`: jpg, jpeg, png and webp only, 8 MB, at least 600×400. Glide presets are in `config/statamic/assets.php`.
+- Asset container `pub_images`: jpg, jpeg, png and webp only, 8 MB, at least 600×400. Glide presets are in `config/statamic/assets.php`. `public/assets/pub-images/.htaccess` stops scripts running from the upload folder (Apache); on nginx add the equivalent `location ~* ^/assets/.*\\.(php|phtml|phar)$ { return 403; }`.
 - Globals: `pub_details`, `pinkcrab_details` (verified business details, one place).
 - `app/Tags/Events.php` (`{{ events:upcoming }}`, `{{ events:next }}`), `app/Support/EventOccurrences.php`, `app/Modifiers/PubTime.php`.
 

@@ -61,4 +61,12 @@ class AssetUploadRulesTest extends TestCase
         $this->assertFalse($this->passes(UploadedFile::fake()->image('huge.jpg', 1200, 800)->size(9000)));
         $this->assertFalse($this->passes(UploadedFile::fake()->image('tiny.jpg', 200, 100)));
     }
+
+    public function test_the_upload_folder_refuses_to_run_scripts(): void
+    {
+        $htaccess = file_get_contents(public_path('assets/pub-images/.htaccess'));
+
+        $this->assertStringContainsString('php', $htaccess);
+        $this->assertStringContainsString('Require all denied', $htaccess);
+    }
 }
