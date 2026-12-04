@@ -24,7 +24,7 @@
             Company number: {{ pinkcrab_details:company_number | sanitize }}.<br>
             Registered office: {{ pinkcrab_details:registered_office | sanitize }}.<br>
             <a href="mailto:{{ pinkcrab_details:email | sanitize }}">{{ pinkcrab_details:email | sanitize }}</a>
-            {{ if pinkcrab_details:phone }}<br><a href="tel:{{ pinkcrab_details:phone | replace(' ', '') | sanitize }}">{{ pinkcrab_details:phone | sanitize }}</a>{{ /if }}
+            {{ if pinkcrab_details:phone && pinkcrab_details:phone_link }}<br><a href="{{ pinkcrab_details:phone_link | sanitize }}" aria-label="Call PinkCrab on {{ pinkcrab_details:phone | sanitize }}">{{ pinkcrab_details:phone | sanitize }}</a>{{ /if }}
         </p>
         <p>This is a <a href="{{ pinkcrab_details:website | sanitize }}">PinkCrab</a> site. {{ pinkcrab_details:credit_prefix | sanitize }}
             <a href="{{ pinkcrab_details:credit_url | sanitize }}">{{ pinkcrab_details:credit_name | sanitize }}</a>.</p>

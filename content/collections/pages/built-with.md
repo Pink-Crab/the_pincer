@@ -41,7 +41,7 @@ content:
           -
             type: link
             attrs:
-              href: 'https://in-a-box.online'
+              href: 'https://in-a-box.online?utm_source=pink-pincer&utm_medium=referral&utm_campaign=demo'
               rel: null
               target: null
               title: null
@@ -55,7 +55,7 @@ content:
           -
             type: link
             attrs:
-              href: 'https://pinkcrab.co.uk'
+              href: 'https://pinkcrab.co.uk?utm_source=pink-pincer&utm_medium=referral&utm_campaign=demo'
               rel: null
               target: null
               title: null
