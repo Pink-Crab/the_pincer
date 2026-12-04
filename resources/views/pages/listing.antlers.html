@@ -5,7 +5,8 @@
     <section class="listing">
         <ul class="ruled">
             {{ collection:menus limit="12" }}
-                {{ partial:partials/ruled_row :title="title" :summary="summary" :url="url" tag="h2" }}
+                {{ partial:partials/ruled-row :title="title" :summary="summary" :url="url" tag="h2" }}
+                {{ if no_results }}<li class="listing__note">No menus have been published yet.</li>{{ /if }}
             {{ /collection:menus }}
         </ul>
         {{ if closing_note }}<p class="listing__note">{{ closing_note | sanitize }}</p>{{ /if }}
@@ -20,7 +21,7 @@
         {{ if list_heading }}<h2>{{ list_heading | sanitize }}</h2>{{ /if }}
         <ul class="ruled">
             {{ events:upcoming limit="5" offset="1" }}
-                {{ partial:partials/event_row }}
+                {{ partial:partials/event-row }}
                 {{ if no_results }}<li class="listing__note">No more nights are in the diary yet.</li>{{ /if }}
             {{ /events:upcoming }}
         </ul>
@@ -38,6 +39,7 @@
 {{ if source == 'people' }}
     <section class="people">
         {{ collection:people limit="24" }}
+            {{ if no_results }}<p>Nobody has been introduced yet.</p>{{ /if }}
             <article class="person">
                 <p class="eyebrow">0{{ count }} / {{ role | sanitize }}</p>
                 <h2>{{ title | sanitize }}</h2>

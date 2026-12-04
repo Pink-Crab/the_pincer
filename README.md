@@ -1,48 +1,38 @@
-<p align="center">
-<picture>
-    <source srcset="https://statamic.com/assets/branding/squircle/statamic-logo-lime-white.svg" media="(prefers-color-scheme: dark)">
-    <img align="center" width="350" alt="Statamic Logo" src="https://statamic.com/assets/branding/squircle/statamic-logo-lime.svg">
-</picture>
-</p>
+# The Pink Pincer
 
-## About Statamic
+A fictional Nottinghamshire country pub, built as a PinkCrab demo on Statamic 6 (Laravel 13, Antlers). The venue, its people, rooms, menus and events are all made up and nothing on the site can be booked. Design source: the Pen.dev archive `pincer.zip` supplied by the owner (kept outside this repository).
 
-Statamic is the flat-first, Laravel + Git powered CMS designed for building beautiful, easy to manage websites.
+## Install and run
 
-> [!NOTE]
-> This repository contains the code for a fresh Statamic project that is installed via the Statamic CLI tool.
->
-> The code for the Statamic Composer package itself can be found at the [Statamic core package repository][cms-repo].
+```
+composer install
+cp .env.example .env && php artisan key:generate
+npm ci
+mkdir -p storage/framework/{cache/data,sessions,views} storage/logs && chmod -R ug+rw storage bootstrap/cache
+npm run build        # Vite: resources/css/site.css and resources/js/site.js
+php artisan serve    # or serve public/ with PHP-FPM
+```
 
+Content is flat files: `content/` (collections, globals, navigation, trees), the content model is in `resources/blueprints/` and `resources/fieldsets/`. Create a control panel user with `php please make:user`.
 
-## Learning Statamic
+## Tests and style
 
-Statamic has extensive [documentation][docs]. We dedicate a significant amount of time and energy every day to improving them, so if something is unclear, feel free to open issues for anything you find confusing or incomplete. We are happy to consider anything you feel will make the docs and CMS better.
+```
+php vendor/bin/phpunit      # recurrence, upload rules, page shells
+vendor/bin/pint --test app tests
+```
 
-## Support
+## Structure
 
-We provide official developer support on [Statamic Pro](https://statamic.com/pricing) projects. Community-driven support is available via [GitHub Discussions](https://github.com/statamic/cms/discussions) and in [Discord][discord].
+- Collections: `pages` (blueprints `home`, `page`, `listing`), `menus` (Bard menu with a `menu_item` set), `events` (dated, monthly repeats), `spaces`, `people`, `changes`.
+- Asset container `pub_images`: jpg, jpeg, png and webp only, 8 MB, at least 600×400. Glide presets are in `config/statamic/assets.php`.
+- Globals: `pub_details`, `pinkcrab_details` (verified business details, one place).
+- `app/Tags/Events.php` (`{{ events:upcoming }}`, `{{ events:next }}`), `app/Support/EventOccurrences.php`, `app/Modifiers/PubTime.php`.
 
+## Browsers
 
-## Contributing
+Current evergreen browsers (Chrome, Edge, Firefox, Safari, last two versions). Without JavaScript the navigation links stay visible.
 
-Thank you for considering contributing to Statamic! We simply ask that you review the [contribution guide][contribution] before you open issues or send pull requests.
+## Deploy
 
-
-## Code of Conduct
-
-In order to ensure that the Statamic community is welcoming to all and generally a rad place to belong, please review and abide by the [Code of Conduct](https://github.com/statamic/cms/wiki/Code-of-Conduct).
-
-
-## Important Links
-
-- [Statamic Main Site](https://statamic.com)
-- [Statamic Documentation][docs]
-- [Statamic Core Package Repo][cms-repo]
-- [Statamic Migrator](https://github.com/statamic/migrator)
-- [Statamic Discord][discord]
-
-[docs]: https://statamic.dev/
-[discord]: https://statamic.com/discord
-[contribution]: https://github.com/statamic/cms/blob/master/CONTRIBUTING.md
-[cms-repo]: https://github.com/statamic/cms
+Local development only for now. Flow: feature branch → dev site → pull request into `develop`. Moving `develop` to staging, `main`, any deploy, DNS or a public URL needs the owner's approval. Set `APP_ENV=production`, `APP_DEBUG=false` and `SESSION_SECURE_COOKIE=true` in the host's `.env`. Pages are `noindex` until `PINCER_NOINDEX=false`.
