@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\SiteDiscovery;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
@@ -29,6 +30,10 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
+        if (! SiteDiscovery::indexable($request) || $response->isClientError() || $response->isServerError()) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
+
         // Laravel's local debug error page is built from inline code; every page of the site itself is not.
         if (! ($response->isServerError() && config('app.debug')) && ! Vite::isRunningHot()) {
             $response->headers->set('Content-Security-Policy', $this->policy(Vite::cspNonce()));
@@ -41,16 +46,16 @@ class SecurityHeaders
         return $response;
     }
 
-    /** Same-origin only: the site self-hosts its fonts, images, CSS and JavaScript and posts its form to itself. */
+    /** Self-hosted assets, Turnstile and the selected analytics providers. Scripts retain a per-response nonce. */
     private function policy(string $nonce): string
     {
         return implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'nonce-{$nonce}' https://challenges.cloudflare.com",
+            "script-src 'self' 'nonce-{$nonce}' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://stats.pinkcrab.co.uk",
             "style-src 'self' 'nonce-{$nonce}'",
-            "img-src 'self' data:",
+            "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com",
             "font-src 'self'",
-            "connect-src 'self' https://challenges.cloudflare.com",
+            "connect-src 'self' https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https://stats.pinkcrab.co.uk",
             'frame-src https://challenges.cloudflare.com',
             "object-src 'none'",
             "base-uri 'self'",

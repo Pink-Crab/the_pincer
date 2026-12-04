@@ -27,13 +27,14 @@ class PageShellsTest extends TestCase
     {
         $this->get($uri)
             ->assertOk()
-            ->assertSee('Fictional demo, not a real venue and nothing can be booked.', false)
-            ->assertSee('planned and built by MultiVac', false)
             ->assertSee('is a fictional pub', false)
             ->assertSee('nothing here can be booked', false)
             ->assertSee('PINKCRAB LIMITED', false)
             ->assertSee('14867072', false)
             ->assertSee('hello@pinkcrab.co.uk', false)
+            ->assertSee('href="tel:+441157351279" aria-label="Call PinkCrab on 0115 735 1279">0115 735 1279</a>', false)
+            ->assertSee('href="https://pinkcrab.co.uk/?utm_source=pinkpincer&amp;utm_medium=referral&amp;utm_campaign=statamic-demo"', false)
+            ->assertSee('href="https://in-a-box.online/?utm_source=pinkpincer&amp;utm_medium=referral&amp;utm_campaign=statamic-demo"', false)
             ->assertSee('A PinkCrab project planned and built by', false)
             ->assertSee('MultiVac (In-A-Box)', false)
             ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
@@ -65,9 +66,11 @@ class PageShellsTest extends TestCase
         $this->assertSame(1, preg_match('#<section class="cta">\s*<div class="cta__copy">\s*<h2>Planning a get-together\?</h2>#', $html));
     }
 
-    public function test_the_footer_has_no_unverified_phone_number(): void
+    public function test_the_footer_has_the_owner_verified_phone_number(): void
     {
-        $this->get('/')->assertDontSee('0115', false);
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="tel:+441157351279" aria-label="Call PinkCrab on 0115 735 1279">0115 735 1279</a>', false);
     }
 
     public function test_the_current_section_is_marked_in_the_navigation(): void

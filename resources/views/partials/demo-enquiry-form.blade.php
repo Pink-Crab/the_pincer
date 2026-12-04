@@ -1,4 +1,4 @@
-<div class="enquiry__form-wrap">
+<div class="enquiry__form-wrap" data-clarity-mask="true">
     @if (session('enquiry_sent'))
         <p class="enquiry__success" role="status">Local demo enquiry submitted. Reference {{ session('enquiry_sent') }}. This does not make a booking.</p>
     @endif

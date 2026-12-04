@@ -1,15 +1,16 @@
 <footer class="site-footer">
     <div class="site-footer__grid">
         <div>
-            <a class="site-footer__brand" href="{{ homepage }}"><picture class="site-footer__brand-picture"><source srcset="/assets/brand/pink-pincer-crab-cream.webp" type="image/webp"><img src="/assets/brand/pink-pincer-crab-cream.png" width="32" height="32" alt="" aria-hidden="true"></picture><span class="site-footer__name">{{ pub_details:pub_name | sanitize }}</span></a>
-            <p>{{ pub_details:region_line | sanitize }}</p>
+            <a class="site-footer__brand" href="{{ homepage }}"><picture class="site-footer__brand-picture"><source srcset="/assets/brand/pink-pincer-crab-cream.webp" type="image/webp"><img src="/assets/brand/pink-pincer-crab-cream.png" width="64" height="64" alt="" aria-hidden="true"></picture><span class="site-footer__name">{{ pub_details:pub_name | sanitize }}</span><span class="site-footer__region">{{ pub_details:region_line | sanitize }}</span></a>
         </div>
         <div>
             <p class="site-footer__label">Pub hours</p>
-            <p>{{ pub_details:hours | sanitize }}</p>
+            <p>{{ pub_details:hours | sanitize | replace(' · ', '<br>') }}</p>
         </div>
         <nav aria-label="Further reading">
             <ul class="site-footer__links">
+                <li><a href="/cookie-policy">Cookie policy</a></li>
+                <li><button type="button" class="cookie-text-button" data-cookie-settings hidden>Cookie settings</button></li>
                 {{ nav:footer max_depth="1" select="title|url" }}
                     <li><a href="{{ url }}">{{ title | sanitize }}</a></li>
                 {{ /nav:footer }}
@@ -17,16 +18,17 @@
         </nav>
     </div>
     <hr class="site-footer__rule">
-    <p class="site-footer__fiction">{{ pub_details:fiction_line | sanitize }}</p>
-    <p class="site-footer__notice">{{ pub_details:fiction_notice | sanitize }}</p>
     <div class="site-footer__pinkcrab">
         <p>{{ pinkcrab_details:legal_name | sanitize }}, registered in {{ pinkcrab_details:registered_in | sanitize }}.<br>
             Company number: {{ pinkcrab_details:company_number | sanitize }}.<br>
             Registered office: {{ pinkcrab_details:registered_office | sanitize }}.<br>
             <a href="mailto:{{ pinkcrab_details:email | sanitize }}">{{ pinkcrab_details:email | sanitize }}</a>
-            {{ if pinkcrab_details:phone }}<br><a href="tel:{{ pinkcrab_details:phone | replace(' ', '') | sanitize }}">{{ pinkcrab_details:phone | sanitize }}</a>{{ /if }}
+            {{ if pinkcrab_details:phone && pinkcrab_details:phone_link }}<br><a href="{{ pinkcrab_details:phone_link | sanitize }}" aria-label="Call PinkCrab on {{ pinkcrab_details:phone | sanitize }}">{{ pinkcrab_details:phone | sanitize }}</a>{{ /if }}
         </p>
-        <p>This is a <a href="{{ pinkcrab_details:website | sanitize }}">PinkCrab</a> site. {{ pinkcrab_details:credit_prefix | sanitize }}
-            <a href="{{ pinkcrab_details:credit_url | sanitize }}">{{ pinkcrab_details:credit_name | sanitize }}</a>.</p>
+        <div class="site-footer__disclosure">
+            <p class="site-footer__notice">{{ pub_details:fiction_notice | sanitize }}</p>
+            <p>This is a <a href="{{ pinkcrab_details:website | sanitize }}">PinkCrab</a> site. {{ pinkcrab_details:credit_prefix | sanitize }}
+                <a href="{{ pinkcrab_details:credit_url | sanitize }}">{{ pinkcrab_details:credit_name | sanitize }}</a>.</p>
+        </div>
     </div>
 </footer>

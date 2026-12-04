@@ -169,8 +169,9 @@ class BuiltWithTest extends TestCase
             ->assertDontSee('A backup of the live site is taken before each production deploy', false)
             ->assertDontSee('daily backup', false)
             ->assertDontSee('Turnstile', false)
-            ->assertSee('href="https://in-a-box.online"', false)
-            ->assertSee('href="https://pinkcrab.co.uk"', false);
+            ->assertSee('href="https://in-a-box.online/?utm_source=pinkpincer', false)
+            ->assertSee('href="https://pinkcrab.co.uk/?utm_source=pinkpincer', false)
+            ->assertSee('href="https://statamic.com"', false);
 
         $this->assertSame(1, preg_match('#<meta name="description" content="[^"]{60,200}">#', $this->get('/built-with')->getContent()));
     }

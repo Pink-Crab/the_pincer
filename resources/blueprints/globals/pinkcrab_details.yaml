@@ -2,7 +2,7 @@ title: 'PinkCrab details'
 tabs:
   main:
     display: Main
-    instructions: 'Verified from pinkcrab.co.uk, Companies House (14867072) and the yarn demo footer on 3 Dec 2026.'
+    instructions: 'Verified from pinkcrab.co.uk, Companies House (14867072) and the yarn demo footer on 3 Dec 2026. Phone number supplied by the owner on 4 Dec 2026; keep its display text and tel URI together.'
     sections:
       -
         fields:
@@ -23,7 +23,10 @@ tabs:
             field: { type: text, input_type: email, display: Email, validate: [required, email] }
           -
             handle: phone
-            field: { type: text, input_type: tel, display: Phone }
+            field: { type: text, input_type: tel, display: 'Phone (display format)' }
+          -
+            handle: phone_link
+            field: { type: text, display: 'Phone link (tel URI)', validate: ['required_with:phone'] }
           -
             handle: website
             field: { type: text, input_type: url, display: Website }
