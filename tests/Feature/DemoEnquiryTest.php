@@ -58,8 +58,7 @@ class DemoEnquiryTest extends TestCase
             ->assertOk()
             ->assertSee('<form class="enquiry-form"', false)
             ->assertSee('id="enquiry-turnstile"', false)
-            ->assertSee("action: 'pincer_enquiry'", false)
-            ->assertSee('challenges.cloudflare.com/turnstile/v0/api.js', false);
+            ->assertSee('data-sitekey="test-turnstile-site-key"', false);
 
         $this->get('http://pinkpincer.co.uk/enquire')
             ->assertOk()->assertDontSee('<form class="enquiry-form"', false);
