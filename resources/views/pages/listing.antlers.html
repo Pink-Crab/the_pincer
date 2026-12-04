@@ -1,5 +1,5 @@
 {{ partial:partials/intro :eyebrow="eyebrow" :heading="title" :standfirst="standfirst" }}
-{{ if strip_image }}<div class="strip">{{ partial:partials/picture :image="strip_image" preset="strip" }}</div>{{ /if }}
+{{ if strip_image }}<div class="strip">{{ partial:partials/picture :photo="strip_image:url" :alt="strip_image:alt" preset="strip" }}</div>{{ /if }}
 
 {{ if source == 'menus' }}
     <section class="listing">
@@ -14,7 +14,7 @@
 
 {{ if source == 'events' }}
     {{ events:upcoming limit="1" }}
-        {{ partial:partials/split tone="cream" image_side="left" :eyebrow="'Next up'" :heading="title" :occurs_at="occurs_at" :text="summary" :link="url" link_label="Event details" :image="image" }}
+        {{ partial:partials/split tone="cream" image_side="left" eyebrow="Next up" :heading="title" :occurs_at="occurs_at" :text="summary" :link="url" link_label="Event details" :image="image" }}
     {{ /events:upcoming }}
     <section class="listing">
         {{ if list_heading }}<h2>{{ list_heading | sanitize }}</h2>{{ /if }}
@@ -30,7 +30,7 @@
 
 {{ if source == 'spaces' }}
     {{ collection:spaces limit="12" }}
-        {{ partial:partials/split :tone="index % 2 == 0 ? 'sand' : 'cream'" :image_side="index % 2 == 0 ? 'right' : 'left'" :eyebrow="'0' ~ count ~ ' / ' ~ title ~ ' · up to ' ~ capacity_seated ~ ' seated'" :heading="title" :text="summary" :link="url" link_label="Explore the room" :image="image" }}
+        {{ partial:partials/split :tone="index % 2 == 0 ? 'sand' : 'cream'" :image_side="index % 2 == 0 ? 'right' : 'left'" eyebrow="0{count} / {title} · up to {capacity_seated} seated" :heading="title" :text="summary" :link="url" link_label="Explore the room" :image="image" }}
     {{ /collection:spaces }}
     {{ if cta_heading }}{{ partial:partials/cta :heading="cta_heading" :text="cta_text" }}{{ /if }}
 {{ /if }}

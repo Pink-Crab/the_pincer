@@ -1,5 +1,5 @@
 <section class="hero">
-    <div class="hero__photo">{{ partial:partials/picture :image="image" preset="hero" eager="true" }}</div>
+    <div class="hero__photo">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="hero" eager="true" }}</div>
     <div class="hero__copy">
         {{ if eyebrow }}<p class="eyebrow eyebrow--on-dark">{{ eyebrow | sanitize }}</p>{{ /if }}
         <h1>{{ heading | sanitize | replace('/', '<br>') }}</h1>

@@ -27,13 +27,16 @@ class Events extends Tags
     }
 
     /**
-     * {{ events:next field="event" }}: the next night of the event picked in the entries field `event`,
+     * {{ events:next field="event" }} (the entries field to read) or {{ events:next entry="<id>" }}: the next night of one event,
      * returned as `occurs_at` only so it cannot shadow the page's own variables.
      */
     public function next()
     {
-        $picked = (array) $this->context->raw((string) $this->params->get('field', 'event'));
-        $id = (string) (reset($picked) ?: '');
+        $id = (string) $this->params->get('entry', '');
+        if ($id === '') {
+            $picked = (array) $this->context->raw((string) $this->params->get('field', 'event'));
+            $id = (string) (reset($picked) ?: '');
+        }
         $items = $id === '' ? [] : $this->occurrences($id, 1);
 
         return $items === [] ? $this->parseNoResults() : $this->parse(['occurs_at' => $items[0]['occurs_at']]);

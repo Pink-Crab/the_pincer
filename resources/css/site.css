@@ -255,7 +255,7 @@ h3 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
 .prose, .people, .changes, .enquiry { display: grid; gap: 1.25rem; padding: var(--section-y) var(--gutter); }
 .prose > *, .people > *, .changes > * { max-width: 46rem; }
 .prose h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); }
-.prose p, .person p:not(.eyebrow), .change p:not(.eyebrow) { color: var(--muted); }
+.prose p:not(.eyebrow), .person p:not(.eyebrow), .change p:not(.eyebrow) { color: var(--muted); }
 .gallery { display: grid; gap: 1rem; max-width: 38rem; }
 .person, .change { display: grid; gap: 0.8rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule-strong); }
 .person h2, .change h2 { font-size: clamp(2.25rem, 3.8vw, 3.4rem); }

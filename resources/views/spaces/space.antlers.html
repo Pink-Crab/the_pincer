@@ -1,5 +1,5 @@
-{{ partial:partials/intro :eyebrow="'Our spaces / up to ' ~ capacity_seated ~ ' seated'" :heading="title" :standfirst="summary" back_url="/spaces" back_label="All spaces" }}
-<div class="strip">{{ partial:partials/picture :image="image" preset="strip" }}</div>
+{{ partial:partials/intro eyebrow="Our spaces / up to {capacity_seated} seated" :heading="title" :standfirst="summary" back_url="/spaces" back_label="All spaces" }}
+<div class="strip">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="strip" }}</div>
 <section class="prose room-details">
     <p class="eyebrow">Room details</p>
     <h2>Good to know</h2>
@@ -7,8 +7,8 @@
     {{ if gallery }}
         <p class="eyebrow">Gallery{{ if gallery_label }} / {{ gallery_label | sanitize }}{{ /if }}</p>
         <div class="gallery">
-            {{ gallery }}{{ partial:partials/picture :image="." preset="gallery" }}{{ /gallery }}
+            {{ gallery }}{{ partial:partials/picture :photo="url" :alt="alt" preset="gallery" }}{{ /gallery }}
         </div>
     {{ /if }}
 </section>
-{{ partial:partials/cta :heading="cta_heading" :text="cta_text" :qs="'?room=' ~ slug" }}
+{{ partial:partials/cta :heading="cta_heading" :text="cta_text" qs="?room={slug}" }}

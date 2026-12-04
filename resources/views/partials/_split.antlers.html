@@ -1,6 +1,6 @@
 {{# Alternating copy and photo band. Params: tone (sand|ink|cream), image_side (left|right), eyebrow, heading, occurs_at, text, link_label, link, image, button (true for a button link) #}}
 <section class="split split--{{ tone ?? 'sand' }} split--image-{{ image_side ?? 'right' }}">
-    <div class="split__photo">{{ partial:partials/picture :image="image" preset="split" }}</div>
+    <div class="split__photo">{{ partial:partials/picture :photo="image:url" :alt="image:alt" preset="split" }}</div>
     <div class="split__copy">
         {{ if eyebrow }}<p class="eyebrow">{{ eyebrow | sanitize }}</p>{{ /if }}
         <h2>{{ heading | sanitize }}</h2>
