@@ -8,4 +8,4 @@
     {{ practical_details }}
     {{ if price_note }}<p>{{ price_note | sanitize }}</p>{{ /if }}
 </section>
-{{ partial:partials/cta :heading="cta_heading" :text="cta_text" qs="?event={slug}" }}
+{{ partial:partials/cta eyebrow="" :heading="cta_heading" :text="cta_text" qs="?event={slug}" }}

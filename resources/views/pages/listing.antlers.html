@@ -31,7 +31,7 @@
     {{ collection:spaces limit="12" }}
         {{ partial:partials/split :tone="index % 2 == 0 ? 'sand' : 'cream'" :image_side="index % 2 == 0 ? 'right' : 'left'" eyebrow="0{count} / {title} · up to {capacity_seated} seated" :heading="title" :text="summary" :link="url" link_label="Explore the room" :image="image" }}
     {{ /collection:spaces }}
-    {{ if cta_heading }}{{ partial:partials/cta :heading="cta_heading" :text="cta_text" }}{{ /if }}
+    {{ if cta_heading }}{{ partial:partials/cta eyebrow="" :heading="cta_heading" :text="cta_text" }}{{ /if }}
 {{ /if }}
 
 {{ if source == 'people' }}

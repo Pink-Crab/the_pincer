@@ -57,6 +57,13 @@ class PageShellsTest extends TestCase
         }
     }
 
+    public function test_the_enquiry_band_does_not_borrow_the_page_eyebrow(): void
+    {
+        $html = $this->get('/spaces')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('#<section class="cta">(.*?)</section>#s', $html, $band));
+        $this->assertStringNotContainsString('class="eyebrow"', $band[1]);
+    }
+
     public function test_the_footer_has_no_unverified_phone_number(): void
     {
         $this->get('/')->assertDontSee('0115', false);
