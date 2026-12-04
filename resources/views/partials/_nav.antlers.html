@@ -1,6 +1,6 @@
 <header class="site-nav" data-nav>
     <div class="site-nav__bar">
-        <a class="wordmark" href="{{ homepage }}"><span aria-hidden="true">✦</span> {{ pub_details:pub_name | sanitize }}</a>
+        <a class="wordmark" href="{{ homepage }}"><picture class="wordmark__picture"><source srcset="/assets/brand/pink-pincer-crab-plum.webp" type="image/webp"><img class="wordmark__logo" src="/assets/brand/pink-pincer-crab-plum.png" width="40" height="40" alt="" aria-hidden="true"></picture>{{ pub_details:pub_name | sanitize }}</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle hidden>
             <span data-nav-toggle-label>Menu ☰</span>
         </button>
