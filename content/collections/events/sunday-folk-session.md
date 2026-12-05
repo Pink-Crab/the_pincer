@@ -2,11 +2,11 @@
 id: 1fdf9061-6561-47de-ad3f-17a482b84744
 title: Sunday Folk Session
 blueprint: event
-source_id: null
+source_id: '406'
 summary: A fireside session. Bring a tune or just listen.
 starts_at: 2027-01-03 16:00
-repeats: monthly_same_weekday
-recurrence_note: First Sunday of the month
+ends_at: 2027-01-03 17:00
+repeats: none
 room:
 - 086a4678-2684-46fb-a0d2-cb382427c21b
 image:

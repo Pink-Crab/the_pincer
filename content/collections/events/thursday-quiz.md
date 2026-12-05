@@ -2,13 +2,11 @@
 id: 452c581d-a3fe-49b3-825b-cab98b247830
 title: The Thursday Quiz
 blueprint: event
-source_id: null
+source_id: '404'
 summary: A fictional demo pub quiz for teams of up to six.
 starts_at: 2026-12-17 19:30
-repeats: monthly_same_weekday
-skip_dates:
-- '2027-01-21'
-recurrence_note: Third Thursday of the month
+ends_at: 2026-12-17 20:30
+repeats: none
 room:
 - bdf4a842-08d6-4362-9b04-53438359bc1b
 image:
