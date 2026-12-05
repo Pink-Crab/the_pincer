@@ -2,8 +2,10 @@
 id: 584d920f-06c2-46ac-8f08-e9ab54d0f961
 blueprint: event
 title: 'Talk night with Glynn Quelch of PinkCrab (fictional)'
+source_id: '408'
 summary: 'A made-up talk night on a fictional date about how PinkCrab’s in-a-box assistant took this site from plan to build. Not bookable.'
 starts_at: '2027-02-10 19:30'
+ends_at: '2027-02-10 20:30'
 repeats: none
 room: 086a4678-2684-46fb-a0d2-cb382427c21b
 image: the-snug-fireside.jpg
