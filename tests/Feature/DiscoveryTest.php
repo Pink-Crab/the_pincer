@@ -21,7 +21,7 @@ class DiscoveryTest extends TestCase
             $this->assertStringContainsString('https://pinkpincer.co.uk/assets/brand/social-card.png', $html);
             preg_match('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $match);
             $schema = json_decode($match[1], true, flags: JSON_THROW_ON_ERROR);
-            $this->assertSame(['WebSite', 'Organization'], array_column($schema['@graph'], '@type'));
+            $this->assertSame(['WebSite', 'Organization', 'WebPage'], array_column($schema['@graph'], '@type'));
             $this->assertSame('PinkCrab', $schema['@graph'][1]['name']);
         }
     }

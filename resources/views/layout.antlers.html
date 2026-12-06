@@ -15,6 +15,7 @@
         {{ yield:header }}{{ partial:partials/nav }}{{ /yield:header }}
         <main id="main">
             {{ template_content }}
+            {{ if last_modified }}<p class="page-updated">Last updated <time class="page-updated__date" datetime="{{ last_modified format='Y-m-d' }}">{{ last_modified format="j F Y" }}</time></p>{{ /if }}
         </main>
         {{ partial:partials/footer }}
         {{ cookie_controls }}

@@ -360,6 +360,7 @@ h3 { font-size: var(--heading-3); }
 /* Prose pages, rooms, people, changes */
 .prose, .people, .changes, .enquiry { display: grid; gap: var(--space-m); padding: var(--section-y) var(--gutter); }
 .prose > *, .people > *, .changes > * { max-width: 46rem; }
+.page-updated { padding: 0 var(--gutter) var(--space-m); color: var(--muted); font-size: 0.875rem; }
 .prose h2 { font-size: var(--heading-prose); }
 .prose p, .person p, .change p { color: var(--muted); }
 .gallery { display: grid; gap: var(--space-s); max-width: 38rem; margin: 0; }
