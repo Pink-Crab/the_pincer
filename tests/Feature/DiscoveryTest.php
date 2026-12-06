@@ -71,6 +71,13 @@ class DiscoveryTest extends TestCase
             libxml_use_internal_errors($previous);
             foreach ((new DOMXPath($document))->query('//a[@href]') as $link) {
                 $href = $link->getAttribute('href');
+                if ($href === 'https://in-a-box.online/webdev/sites/statamic/') {
+                    $this->assertSame('/built-with', $path);
+                    $this->assertSame(1, (new DOMXPath($document))->query('//main//a[@href="https://in-a-box.online/webdev/sites/statamic/"]')->length);
+                    $this->assertStringNotContainsString('nofollow', $link->getAttribute('rel'));
+
+                    continue;
+                }
                 if (in_array(parse_url($href, PHP_URL_HOST), ['pinkcrab.co.uk', 'in-a-box.online'], true)) {
                     parse_str(parse_url($href, PHP_URL_QUERY) ?? '', $query);
                     $this->assertSame('pinkpincer', $query['utm_source'] ?? null, $path.' '.$href);

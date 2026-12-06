@@ -5,6 +5,7 @@
         <h2>Good to know</h2>
         <p>{{ access_notes | sanitize }}</p>
     {{ /if }}
+    {{ if room_story }}{{ room_story }}{{ /if }}
     {{ if gallery }}
         <figure class="gallery">
             {{ gallery }}{{ partial:partials/picture :photo="url" :alt="alt" preset="gallery" }}{{ /gallery }}
