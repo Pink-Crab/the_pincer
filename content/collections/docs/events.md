@@ -6,4 +6,5 @@ slug: events
 position: 2
 standfirst: Events are fictional entries with dates, repeat rules and optional skipped nights.
 described_collection: events
+updated_at: 1796392236
 ---

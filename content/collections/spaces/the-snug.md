@@ -12,4 +12,5 @@ gallery:
 - snug-fireplace-and-bench.jpg
 cta_heading: Ask about the Snug
 cta_text: Let us know your preferred date and group size.
+updated_at: 1796343780
 ---

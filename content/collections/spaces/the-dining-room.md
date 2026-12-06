@@ -83,4 +83,5 @@ room_story:
     content:
     - type: text
       text: "This page sits under Our spaces so visitors can compare how individual room entries are presented. The Dining Room is deliberately written with enough detail to show the relationship between a listing, a room page and an enquiry link. It is not a live venue listing, and there are no bookings, meals or private events to arrange here. If you are assessing the build, look at how the page separates atmosphere from practical details and how the template keeps the next step visible. The example content remains fictional throughout."
+updated_at: 1796587956
 ---

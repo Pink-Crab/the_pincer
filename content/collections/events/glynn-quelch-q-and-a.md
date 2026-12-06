@@ -117,4 +117,5 @@ practical_details:
         text: ' has the whole story.'
 cta_heading: 'Fancy a night like this?'
 cta_text: 'This talk is fictional and isn’t bookable. The demo form shows how a real enquiry would work.'
+updated_at: 1796435246
 ---

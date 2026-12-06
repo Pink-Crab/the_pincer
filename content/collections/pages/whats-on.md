@@ -5,4 +5,5 @@ blueprint: listing
 standfirst: Quiz nights, live music and another good reason to get the gang together.
 source: events
 list_heading: Coming up
+updated_at: 1796435246
 ---

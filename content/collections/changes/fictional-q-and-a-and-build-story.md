@@ -12,4 +12,5 @@ body:
   content:
   - type: text
     text: Added a made-up Q&A night with Glynn Quelch to the pub diary. It now fills the home page’s What’s on band, and the quiz stays in the diary. Rewrote the build notes introduction to set out what MultiVac did here and what the box does for a real site. These are local content edits on a feature branch, not a live publication.
+updated_at: 1796385151
 ---

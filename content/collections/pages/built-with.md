@@ -330,4 +330,5 @@ content:
       -
         type: text
         text: 'Each build note below opens one part of the site and shows its route, its collection tree, the blueprint field handles and any Bard sets, all read from Statamic when the page loads.'
+updated_at: 1796587956
 ---

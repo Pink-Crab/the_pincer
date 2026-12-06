@@ -3,14 +3,6 @@
 return [
     'site_url' => 'https://pinkpincer.co.uk',
 
-    // Identity pages for PinkCrab (the builder, not the fictional pub), each read from its own primary source on 6 Dec 2026 (PIN-1003).
-    // LinkedIn (146933678) is behind a sign-in wall and Google Business Profile (/g/11_07mb3wk) shows no business, so neither is listed.
-    'publisher_profiles' => [
-        'https://find-and-update.company-information.service.gov.uk/company/14867072',
-        'https://github.com/Pink-Crab',
-        'https://in-a-box.online/',
-    ],
-
     'analytics' => [
         'gtm_id' => 'GTM-KJWGQ8ZR',
         'clarity_id' => 'zo03p4ixcs',

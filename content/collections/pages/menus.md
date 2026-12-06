@@ -79,4 +79,5 @@ content:
   - type: text
     text: 'The Pink Pincer is a fictional pub and this website is a demonstration. Nothing on these pages can be booked, ordered or reserved, and the listed dishes, drinks, serving notes and prices are not real offers. Use the menu pages to explore how linked collection entries can be presented, how a summary can guide a visitor, and how an editor can keep sample information grouped by menu. The content is here to make the publishing pattern clear, not to suggest that a visit or purchase is available.'
 
+updated_at: 1796586865
 ---

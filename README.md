@@ -15,6 +15,8 @@ php artisan serve    # or serve public/ with PHP-FPM
 
 Content is flat files: `content/` (collections, globals, navigation, trees), the content model is in `resources/blueprints/` and `resources/fieldsets/`. Create a control panel user with `php please make:user`.
 
+Each page's "Last updated" date and `dateModified` come from the entry's `updated_at` (a Unix time). A control panel save sets it. When you edit an entry file by hand, set `updated_at` to the time of the change (`date +%s`). Without it Statamic falls back to the file's modified time, which a release build resets to the same commit time on every file.
+
 ## Tests and style
 
 ```

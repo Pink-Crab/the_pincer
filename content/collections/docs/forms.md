@@ -87,4 +87,5 @@ notes:
     content:
     - type: text
       text: "This forms note and the enquiry page belong to a fictional demonstration. The Pink Pincer has no real tables, events or staff to allocate, and the form is not a booking channel. If the example were adapted for a real venue, its copy, recipient, privacy information, delivery, spam controls and operational handoff would all need checking against that venue. Here the useful result is a readable example of a guarded form route and its surrounding content. Visitors should not rely on any submitted date or message as an arrangement with a pub."
+updated_at: 1796587956
 ---

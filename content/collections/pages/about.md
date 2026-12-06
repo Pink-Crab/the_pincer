@@ -22,4 +22,5 @@ content:
     text: The kitchen cooks with the seasons. The bar makes room for local ales. And if the dog’s been good, there might be a biscuit behind the counter.
 link_label: Meet the people
 link: entry::48282857-d729-46bb-9cf2-7c2da09503b5
+updated_at: 1796392236
 ---

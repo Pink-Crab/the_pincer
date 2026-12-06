@@ -17,4 +17,5 @@ practical_details:
     text: '£15 entry. Free glass of champagne on arrival. From 7pm until late.'
 cta_heading: Ask about the party
 cta_text: Get in touch if you have a question about this event.
+updated_at: 1796435246
 ---

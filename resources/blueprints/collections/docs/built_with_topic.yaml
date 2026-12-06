@@ -29,11 +29,7 @@ tabs:
             field: { type: toggle, display: 'Show the public form routes', default: false }
           -
             handle: notes
-            field:
-              type: bard
-              display: Notes
-              buttons: [h2, bold, italic, unorderedlist, anchor]
-              remove_empty_nodes: trim
+            field: body.notes
   sidebar:
     display: Sidebar
     sections:

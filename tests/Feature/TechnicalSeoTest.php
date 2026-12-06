@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Carbon;
+use Statamic\Facades\Collection;
 use Tests\TestCase;
 
 class TechnicalSeoTest extends TestCase
@@ -52,5 +54,36 @@ class TechnicalSeoTest extends TestCase
         $page = $schema['@graph'][array_search('WebPage', $types, true)];
         $this->assertMatchesRegularExpression('/^\d{4}-\d\d-\d\dT/', $page['dateModified']);
         $this->assertMatchesRegularExpression('#<time class="page-updated__date" datetime="'.substr($page['dateModified'], 0, 10).'">\d{1,2} \w+ \d{4}</time>#', $html);
+    }
+
+    public function test_every_entry_stores_its_own_saved_time_so_release_copies_keep_true_dates(): void
+    {
+        $files = glob(base_path('content/collections/*/*.md'));
+        $this->assertNotEmpty($files);
+        foreach ($files as $file) {
+            $this->assertMatchesRegularExpression('/^updated_at: \d{10}$/m', file_get_contents($file), $file);
+        }
+    }
+
+    public function test_each_page_shows_the_date_its_own_entry_was_saved(): void
+    {
+        $dates = [];
+        foreach (['/about' => 'pages/about.md', '/menus' => 'pages/menus.md'] as $path => $file) {
+            preg_match('/^updated_at: (\d+)$/m', file_get_contents(base_path('content/collections/'.$file)), $saved);
+            $expected = Carbon::createFromTimestamp((int) $saved[1], config('app.timezone'))->format('Y-m-d');
+            $this->get('https://pinkpincer.co.uk'.$path)->assertOk()
+                ->assertSee('<time class="page-updated__date" datetime="'.$expected.'">', false);
+            $dates[] = $expected;
+        }
+        $this->assertNotSame($dates[0], $dates[1]);
+    }
+
+    public function test_shared_body_fields_come_from_the_body_fieldset(): void
+    {
+        $content = Collection::find('pages')->entryBlueprint('listing')->field('content');
+        $this->assertSame(['bard', 'Page content'], [$content->type(), $content->display()]);
+        $story = Collection::find('spaces')->entryBlueprint('space')->field('room_story');
+        $this->assertSame(['bard', 'Room story'], [$story->type(), $story->display()]);
+        $this->assertSame('bard', Collection::find('docs')->entryBlueprint('built_with_topic')->field('notes')->type());
     }
 }

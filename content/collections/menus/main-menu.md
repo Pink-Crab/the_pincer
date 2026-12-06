@@ -72,4 +72,5 @@ menu_content:
       price: £8
       dietary: V
 footnote: V = vegetarian. Please tell us about allergies when you order.
+updated_at: 1796392236
 ---

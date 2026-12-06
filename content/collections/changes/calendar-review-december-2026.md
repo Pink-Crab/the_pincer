@@ -10,4 +10,5 @@ body:
   content:
   - type: text
     text: 'Reviewed the PinkPincer calendar on 5 December 2026. Added the Christmas Party on 19 December and Christmas Dinner on 25 December, and made separate dated entries for the 7 February folk session and 18 February quiz. Matched the existing Acoustic Friday, December quiz, January folk session and fictional talk to their calendar dates. Removed the open-ended repeat dates that were not in the calendar. No dates had passed at the time of this review.'
+updated_at: 1796435246
 ---

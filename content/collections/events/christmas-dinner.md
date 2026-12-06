@@ -17,4 +17,5 @@ practical_details:
     text: '£60 per person. Four-course dinner, drinks and live entertainment. From noon until 6pm.'
 cta_heading: Ask about Christmas Dinner
 cta_text: Get in touch if you have a question about this event.
+updated_at: 1796435246
 ---

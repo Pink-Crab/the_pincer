@@ -17,4 +17,5 @@ practical_details:
     text: An unplugged set from 8pm in the public bar, free to listen.
 cta_heading: Planning a night out?
 cta_text: Tell us how many are coming. This fictional event isn’t bookable.
+updated_at: 1796435246
 ---

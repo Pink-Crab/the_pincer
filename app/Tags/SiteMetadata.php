@@ -50,7 +50,7 @@ class SiteMetadata extends Tags
                     'name' => 'PinkCrab', 'legalName' => $publisher->get('legal_name'),
                     'url' => 'https://pinkcrab.co.uk/', 'email' => $publisher->get('email'),
                     'identifier' => $publisher->get('company_number'),
-                    'sameAs' => config('pincer.publisher_profiles'),
+                    'sameAs' => $publisher->get('profiles'),
                     'description' => 'PinkCrab is the company behind MultiVac (In-A-Box) and this Statamic demonstration site.',
                 ],
             ],

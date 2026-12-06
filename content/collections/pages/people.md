@@ -78,4 +78,5 @@ content:
 
 strip_image:
 - publican-and-head-cook-at-the-bar.jpg
+updated_at: 1796586865
 ---

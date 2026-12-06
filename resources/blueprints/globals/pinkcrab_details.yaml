@@ -39,3 +39,6 @@ tabs:
           -
             handle: credit_url
             field: { type: text, input_type: url, display: 'Credit link address' }
+          -
+            handle: profiles
+            field: { type: list, display: 'Official profiles (schema sameAs)', instructions: 'PinkCrab''s own profile pages, each checked against its primary source (6 Dec 2026, PIN-1003). LinkedIn 146933678 is behind a sign-in wall and Google Business Profile /g/11_07mb3wk shows no business, so neither is listed.' }

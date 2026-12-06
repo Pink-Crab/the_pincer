@@ -6,4 +6,5 @@ slug: spaces
 position: 3
 standfirst: Room pages hold capacity, accessibility notes, galleries and enquiry copy.
 described_collection: spaces
+updated_at: 1796392236
 ---

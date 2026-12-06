@@ -21,11 +21,8 @@ tabs:
             field: { type: textarea, display: 'Good to know', rows: 3 }
           -
             handle: room_story
-            field:
-              type: bard
-              display: Room story
-              buttons: [h2, bold, italic, unorderedlist, anchor]
-              remove_empty_nodes: trim
+            field: body.notes
+            config: { display: 'Room story' }
           -
             handle: gallery_label
             field: { type: text, display: 'Gallery label', instructions: 'e.g. "WINDOW TABLE".' }

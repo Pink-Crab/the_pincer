@@ -4,4 +4,5 @@ title: Jo Ellis
 blueprint: person
 role: Publican
 bio: Jo runs the bar, keeps an eye on the cellar and remembers what you had last time.
+updated_at: 1796343780
 ---

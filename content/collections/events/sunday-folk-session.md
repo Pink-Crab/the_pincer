@@ -19,4 +19,5 @@ practical_details:
     text: Settle in by the fire from 4pm. Players and listeners are equally welcome.
 cta_heading: Keep us a seat
 cta_text: Tell us how many are coming. This fictional event isn’t bookable.
+updated_at: 1796435246
 ---

@@ -19,4 +19,5 @@ practical_details:
     text: Rounds start at 7:30pm sharp. Teams of up to six, £2 per person. Come for dinner first or order a pint and get straight to the questions.
 cta_heading: Save a table for your team
 cta_text: Tell us how many are coming. This fictional event isn’t bookable.
+updated_at: 1796435246
 ---
