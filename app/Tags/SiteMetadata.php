@@ -50,12 +50,7 @@ class SiteMetadata extends Tags
                     'name' => 'PinkCrab', 'legalName' => $publisher->get('legal_name'),
                     'url' => 'https://pinkcrab.co.uk/', 'email' => $publisher->get('email'),
                     'identifier' => $publisher->get('company_number'),
-                    // Each address was read from its own primary source on 6 Dec 2026 (see PIN-1003); LinkedIn and Google Business Profile could not be verified and are left out.
-                    'sameAs' => [
-                        'https://find-and-update.company-information.service.gov.uk/company/'.$publisher->get('company_number'),
-                        'https://github.com/Pink-Crab',
-                        'https://in-a-box.online/',
-                    ],
+                    'sameAs' => config('pincer.publisher_profiles'),
                     'description' => 'PinkCrab is the company behind MultiVac (In-A-Box) and this Statamic demonstration site.',
                 ],
             ],
