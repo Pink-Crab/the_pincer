@@ -20,6 +20,16 @@ tabs:
           -
             import: strip_image
           -
+            handle: content
+            field:
+              type: bard
+              display: Page content
+              buttons: [h2, h3, bold, italic, unorderedlist, orderedlist, anchor]
+              remove_empty_nodes: trim
+              smart_typography: true
+              link_collections: [pages]
+              container: pub_images
+          -
             handle: list_heading
             field: { type: text, display: 'List heading', instructions: 'E.g. "Coming up".' }
           -
