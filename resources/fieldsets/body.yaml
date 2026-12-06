@@ -1,0 +1,19 @@
+title: Body
+fields:
+  -
+    handle: content
+    field:
+      type: bard
+      display: Content
+      buttons: [h2, h3, bold, italic, unorderedlist, orderedlist, anchor]
+      remove_empty_nodes: trim
+      smart_typography: true
+      link_collections: [pages]
+      container: pub_images
+  -
+    handle: notes
+    field:
+      type: bard
+      display: Notes
+      buttons: [h2, bold, italic, unorderedlist, anchor]
+      remove_empty_nodes: trim

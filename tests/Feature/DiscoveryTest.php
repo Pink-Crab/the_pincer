@@ -21,7 +21,7 @@ class DiscoveryTest extends TestCase
             $this->assertStringContainsString('https://pinkpincer.co.uk/assets/brand/social-card.png', $html);
             preg_match('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $match);
             $schema = json_decode($match[1], true, flags: JSON_THROW_ON_ERROR);
-            $this->assertSame(['WebSite', 'Organization'], array_column($schema['@graph'], '@type'));
+            $this->assertSame(['WebSite', 'Organization', 'WebPage'], array_column($schema['@graph'], '@type'));
             $this->assertSame('PinkCrab', $schema['@graph'][1]['name']);
         }
     }
@@ -71,6 +71,13 @@ class DiscoveryTest extends TestCase
             libxml_use_internal_errors($previous);
             foreach ((new DOMXPath($document))->query('//a[@href]') as $link) {
                 $href = $link->getAttribute('href');
+                if ($href === 'https://in-a-box.online/webdev/sites/statamic/') {
+                    $this->assertSame('/built-with', $path);
+                    $this->assertSame(1, (new DOMXPath($document))->query('//main//a[@href="https://in-a-box.online/webdev/sites/statamic/"]')->length);
+                    $this->assertStringNotContainsString('nofollow', $link->getAttribute('rel'));
+
+                    continue;
+                }
                 if (in_array(parse_url($href, PHP_URL_HOST), ['pinkcrab.co.uk', 'in-a-box.online'], true)) {
                     parse_str(parse_url($href, PHP_URL_QUERY) ?? '', $query);
                     $this->assertSame('pinkpincer', $query['utm_source'] ?? null, $path.' '.$href);

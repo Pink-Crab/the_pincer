@@ -6,4 +6,5 @@ slug: people
 position: 4
 standfirst: The people listing is editorial content from the people collection.
 described_collection: people
+updated_at: 1796392236
 ---

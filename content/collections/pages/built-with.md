@@ -67,6 +67,26 @@ content:
     content:
       -
         type: text
+        text: "This Statamic demonstration site was built by PinkCrab. For a plain account of the builder and the tools behind it, see "
+      -
+        type: text
+        text: "PinkCrab’s Statamic site builder"
+        marks:
+          -
+            type: link
+            attrs:
+              href: 'https://in-a-box.online/webdev/sites/statamic/'
+              rel: null
+              target: null
+              title: null
+      -
+        type: text
+        text: ". The Pink Pincer remains a fictional pub with no real bookings."
+  -
+    type: paragraph
+    content:
+      -
+        type: text
         text: 'Everything in the build notes further down is read from the site as it stands, so if an editor adds a field, a collection or a page, those notes change with it. You can also wander back to the '
       -
         type: text
@@ -310,4 +330,5 @@ content:
       -
         type: text
         text: 'Each build note below opens one part of the site and shows its route, its collection tree, the blueprint field handles and any Bard sets, all read from Statamic when the page loads.'
+updated_at: 1796587956
 ---

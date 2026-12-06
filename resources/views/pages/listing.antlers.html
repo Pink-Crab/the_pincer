@@ -19,7 +19,7 @@
     <section class="listing">
         {{ if list_heading }}<h2>{{ list_heading | sanitize }}</h2>{{ /if }}
         <ul class="ruled">
-            {{ events:upcoming limit="5" offset="1" }}
+            {{ events:upcoming limit="24" offset="1" }}
                 {{ if no_results }}<li class="listing__note">No more nights are in the diary yet.</li>{{ else }}{{ partial:partials/event-row }}{{ /if }}
             {{ /events:upcoming }}
         </ul>
@@ -45,6 +45,12 @@
             </article>
             {{ /if }}
         {{ /collection:people }}
+    </section>
+{{ /if }}
+
+{{ if content }}
+    <section class="prose">
+        {{ content }}
     </section>
 {{ /if }}
 

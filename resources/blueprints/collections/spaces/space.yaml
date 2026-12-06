@@ -20,6 +20,10 @@ tabs:
             handle: access_notes
             field: { type: textarea, display: 'Good to know', rows: 3 }
           -
+            handle: room_story
+            field: body.notes
+            config: { display: 'Room story' }
+          -
             handle: gallery_label
             field: { type: text, display: 'Gallery label', instructions: 'e.g. "WINDOW TABLE".' }
           -

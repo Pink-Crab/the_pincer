@@ -6,4 +6,5 @@ slug: images
 position: 6
 standfirst: Pub photographs are managed in the pub_images asset container with required alt text and provenance.
 asset_container: pub_images
+updated_at: 1796392236
 ---

@@ -83,10 +83,10 @@ class EnquiryProductionGateTest extends TestCase
         $this->app->detectEnvironment(fn () => 'production');
         config()->set('pincer.local_enquiry_enabled', true);
 
-        $this->get('http://pinkpincer.co.uk/enquire')->assertOk()
+        $this->get('https://pinkpincer.co.uk/enquire')->assertOk()
             ->assertSee('<form class="enquiry-form"', false)
             ->assertSee('data-sitekey="test-turnstile-site-key"', false);
-        $this->get('http://pinkpincer.co.uk/')->assertOk()->assertSee('href="/enquire"', false);
+        $this->get('https://pinkpincer.co.uk/')->assertOk()->assertSee('href="/enquire"', false);
     }
 
     public function test_the_local_demo_keeps_its_page_form_and_links(): void

@@ -9,3 +9,7 @@ website: 'https://pinkcrab.co.uk/?utm_source=pinkpincer&utm_medium=referral&utm_
 credit_prefix: 'A PinkCrab project planned and built by'
 credit_name: 'MultiVac (In-A-Box)'
 credit_url: 'https://in-a-box.online/?utm_source=pinkpincer&utm_medium=referral&utm_campaign=statamic-demo'
+profiles:
+  - 'https://find-and-update.company-information.service.gov.uk/company/14867072'
+  - 'https://github.com/Pink-Crab'
+  - 'https://in-a-box.online/'

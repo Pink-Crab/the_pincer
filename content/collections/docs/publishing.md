@@ -6,4 +6,5 @@ slug: publishing
 position: 7
 standfirst: Editorial updates are managed as local Statamic entries and checked in the local preview before any owner-approved promotion.
 described_collection: pages
+updated_at: 1796392236
 ---

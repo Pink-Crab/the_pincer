@@ -6,4 +6,5 @@ slug: menus
 position: 1
 standfirst: Menus are stored as ordered Statamic entries with prices and dietary notes in Bard.
 described_collection: menus
+updated_at: 1796392236
 ---

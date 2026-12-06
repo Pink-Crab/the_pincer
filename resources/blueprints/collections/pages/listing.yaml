@@ -20,6 +20,10 @@ tabs:
           -
             import: strip_image
           -
+            handle: content
+            field: body.content
+            config: { display: 'Page content' }
+          -
             handle: list_heading
             field: { type: text, display: 'List heading', instructions: 'E.g. "Coming up".' }
           -

@@ -60,7 +60,7 @@ class DemoEnquiryTest extends TestCase
             ->assertSee('id="enquiry-turnstile"', false)
             ->assertSee('data-sitekey="test-turnstile-site-key"', false);
 
-        $this->get('http://pinkpincer.co.uk/enquire')
+        $this->get('https://pinkpincer.co.uk/enquire')
             ->assertOk()
             ->assertSee('<form class="enquiry-form"', false)
             ->assertSee('data-sitekey="test-turnstile-site-key"', false);
